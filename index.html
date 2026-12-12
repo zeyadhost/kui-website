@@ -3,27 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0F1C1E">
+  <meta name="theme-color" content="#126864">
+  <title>kui</title>
+  <meta name="description" content="Download kui, an experimental Rust operating system that draws windows from OpenUI Lang, and boot the x86-64 ISO in QEMU.">
+  <link rel="canonical" href="https://kernelui.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="kui">
+  <meta property="og:url" content="https://kernelui.pages.dev/">
+  <meta property="og:title" content="kui">
+  <meta property="og:description" content="kui is an experimental x86-64 OS written in Rust that boots its own desktop and draws the windows a model describes.">
+  <meta property="og:image" content="https://kernelui.pages.dev/assets/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="The kui pixel diamond and wordmark in white on teal.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="kui">
+  <meta name="twitter:description" content="kui is an experimental x86-64 OS written in Rust that boots its own desktop and draws the windows a model describes.">
+  <meta name="twitter:image" content="https://kernelui.pages.dev/assets/social-preview.png">
+  <meta name="twitter:image:alt" content="The kui pixel diamond and wordmark in white on teal.">
+  <link rel="icon" type="image/svg+xml" href="kui.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <script>
     // Resolve the palette before the browser encounters any stylesheets.
     const themeKey = 'kui-theme';
-    function applyTheme(theme) {
-      document.documentElement.dataset.theme = theme;
-      document.querySelector('meta[name="theme-color"]').content =
-        theme === 'light' ? '#F7FAF9' : '#0F1C1E';
-    }
     try {
-      if (localStorage.getItem(themeKey) === 'light') applyTheme('light');
+      if (localStorage.getItem(themeKey) === 'light') document.documentElement.dataset.theme = 'light';
     } catch {
       // Keep the dark default if storage is unavailable.
     }
   </script>
-  <title>kui</title>
-  <meta property="og:title" content="kui">
-  <meta name="twitter:title" content="kui">
-  <meta name="description" content="Download kui, an experimental Rust operating system that draws windows from OpenUI Lang, and boot the x86-64 ISO in QEMU.">
-  <link rel="canonical" href="https://kernelui.pages.dev/">
-  <link rel="icon" type="image/svg+xml" href="kui.svg">
   <link rel="stylesheet" href="fonts/type.css" fetchpriority="high">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="base.css">
@@ -57,7 +66,7 @@
           themeToggle.hidden = false;
           themeToggle.addEventListener('click', () => {
             const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-            applyTheme(theme);
+            document.documentElement.dataset.theme = theme;
             updateToggle();
             try {
               localStorage.setItem(themeKey, theme);

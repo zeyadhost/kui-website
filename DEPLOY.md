@@ -14,6 +14,8 @@ To publish to production, sign in to Wrangler with the intended Cloudflare accou
 npx wrangler pages deploy . --project-name kernelui --branch main
 ```
 
-The canonical URL in the head of [index.html](index.html) is the only place to change the hostname. All local paths are relative. After the first deployment, check that the canonical URL opens and that a reload with `?view=files` selects Files.
+If the domain changes, update the canonical link, `og:url`, `og:image` and `twitter:image` together in [index.html](index.html). Link previews read the absolute image URLs directly from the HTML.
+
+Run `python3 scripts/check-social-preview.py` with Pillow and Chrome installed to check the sharing tags, touch icon and preview artwork. This check is optional for deployment.
 
 When the demo MP4 is ready, replace the status line in the footer with a player and captions. Until then the page makes no video request.

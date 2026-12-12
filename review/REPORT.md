@@ -32,7 +32,7 @@ The dark viewer dims the page with an 85% teal-black scrim. Chromium also blurre
 
 [Desktop overlay](overlay-1440.png) · [Phone overlay](overlay-390.png) · [Interaction and compositor checks](motion-checks.txt)
 
-The document, Open Graph and Twitter titles each read `kui`. The browser theme colour follows the page setting. The desktop gallery uses a 180 ms crossfade and moving underline. All four images expand in place and return to their original slot over 260 ms. Both effects use `cubic-bezier(0.3, 0, 0.2, 1)` with no delay. Chromium reported accelerated transform and opacity layers for the gallery, expanded image, close button and scrim. The blur radius stays fixed.
+The document, Open Graph and Twitter titles each read `kui`. The browser theme colour stays at desktop teal (`#126864`) in both themes. The desktop gallery uses a 180 ms crossfade and moving underline. All four images expand in place and return to their original slot over 260 ms. Both effects use `cubic-bezier(0.3, 0, 0.2, 1)` with no delay. Chromium reported accelerated transform and opacity layers for the gallery, expanded image, close button and scrim. The blur radius stays fixed.
 
 - All 32 open and close cycles passed across four captures, two viewport sizes, two scrollbar modes and two motion preferences. Click, Enter and Space opened the viewer. Clicking the backdrop, the image or the X closed it. Escape and keyboard activation of the X also worked.
 - Focus moved to the X and returned to the exact trigger. Wheel, Page Down and simulated touch input left the page in place. Scrolling resumed after dismissal.
@@ -70,14 +70,14 @@ The review used the bundled guidelines at `434b7f9`. The [browser log](browser-c
 
 | Location | Review result |
 | --- | --- |
-| `index.html:38–89` | Skip link comes first. Tab then reaches the theme button, GitHub, the download, the bridge link and the selected capture tab. |
-| `index.html:131–202` | Left and Right wrap the tab selection. Home and End select the endpoints. Focus follows selection. The URL restores the active panel on reload. |
-| `index.html:210–263` | Tab proceeds through the two visible full-size images, monitor source, checksum, three copy buttons and four footer links. All 17 stops were reached in order. |
+| `index.html:47–98` | Skip link comes first. Tab then reaches the theme button, GitHub, the download, the bridge link and the selected capture tab. |
+| `index.html:140–211` | Left and Right wrap the tab selection. Home and End select the endpoints. Focus follows selection. The URL restores the active panel on reload. |
+| `index.html:219–272` | Tab proceeds through the two visible full-size images, monitor source, checksum, three copy buttons and four footer links. All 17 stops were reached in order. |
 | `base.css:19,73` | A visible 2 px focus outline appeared at every stop. No animation ran with reduced motion enabled. There is no scroll animation or autoplay. |
 | `site.css:22,56,85,221,283,332` | The theme button measured 44 × 44 px and the smallest tab measured 44 × 48 px. The copy buttons and viewer X measured 48 × 48 px. Inline text links are underlined. |
-| `index.html:27–35,98–127,216` | All images reserve their dimensions. The first desktop image has high fetch priority. The two WOFF2 subsets arrive together in the local stylesheet and start decoding in the head. No third-party requests occurred during page load. |
+| `index.html:36–44,107–136,225` | All images reserve their dimensions. The first desktop image has high fetch priority. The two WOFF2 subsets arrive together in the local stylesheet and start decoding in the head. No third-party requests occurred during page load. |
 | `copy.js:1–23` | All three clipboard results matched the commands byte for byte. Denying clipboard access selected the text and announced manual copying. With JavaScript off, all four figures and all three commands remain readable. |
-| `index.html:207,224,243` | Kept sentence case for the guide headings to match the project’s documentation and the Humanizer review. This is a deliberate exception to the guideline’s title-case preference. |
+| `index.html:216,233,252` | Kept sentence case for the guide headings to match the project’s documentation and the Humanizer review. This is a deliberate exception to the guideline’s title-case preference. |
 
 Cumulative layout shift measured **0** at every width, including a 500 ms delay on the font stylesheet at 390 and 1440. No horizontal overflow or undersized standalone target was detected. At both widths, axe-core 4.14.1 passed 42 checks on initial load. After interaction in each theme it passed 43 page checks and 18 in the viewer, with zero violations or incomplete results.
 
@@ -138,5 +138,5 @@ I calculated WCAG relative luminance from the sRGB values in [tokens.css](../tok
 ## Release and links
 
 - `make check` passed in the shared working tree, including 94 Rust tests and 15 Python tests. The public ISO matched its SHA-256 and printed [HELLO in QEMU](terminal-check.png).
-- [All 21 distinct links and assets](links.txt) returned HTTP 200 with `curl -I -L`. The ISO and checksum each followed one redirect. I also checked the skip target, the two rendered GitHub heading IDs and the buildathon page title. Local paths were checked on port 8000. The quick tunnel returned HTTP 200 and matching bytes for the HTML and all 13 supporting files.
-- The future canonical hostname appears once in the HTML. A separate HEAD attempt failed at DNS resolution before deployment. No clickable link points there.
+- [The original 21 distinct links and assets](links.txt) returned HTTP 200 with `curl -I -L`. The ISO and checksum each followed one redirect. I also checked the skip target, the two rendered GitHub heading IDs and the buildathon page title. Local paths were checked on port 8000. The quick tunnel returned HTTP 200 and matching bytes for the HTML and all 13 supporting files.
+- The canonical and Open Graph URLs point to the [live site](https://kernelui.pages.dev/). Both card formats link to the same [1280 × 640 PNG](../assets/social-preview.png). The [180 × 180 touch icon](../apple-touch-icon.png) uses the [favicon path](../kui.svg) in light ink on desktop teal.

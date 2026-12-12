@@ -1,11 +1,50 @@
-"""Check the shipped PNG with Pillow and the same Chrome build as the renderer."""
+"""Check the static sharing tags and the PNGs they reference."""
+from html.parser import HTMLParser
 from pathlib import Path
 import runpy
+from urllib.parse import urljoin, urlsplit
 
 from PIL import Image, ImageChops, ImageColor
 
 FIELD = ImageColor.getrgb("#126864")
 INK = ImageColor.getrgb("#F6FCFA")
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Head(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tags = {}
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "meta":
+            key = attrs.get("property") or attrs.get("name")
+            if key and (key.startswith(("og:", "twitter:")) or key == "theme-color"):
+                assert key not in self.tags, f"Duplicate {key}"
+                self.tags[key] = attrs["content"]
+        elif tag == "link" and attrs.get("rel") in ("canonical", "apple-touch-icon"):
+            self.tags[attrs["rel"]] = attrs["href"]
+
+
+def check_head():
+    head = Head()
+    head.feed((ROOT / "index.html").read_text().split("</head>", 1)[0])
+    tags = head.tags
+    url = tags["canonical"]
+    assert urlsplit(url).scheme == "https" and urlsplit(url).hostname
+    assert tags["og:url"] == url and tags["og:type"] == "website"
+    assert tags["og:title"] == tags["og:site_name"] == "kui"
+    assert 0 < len(tags["og:description"].strip()) < 120
+    assert tags["og:image"] == urljoin(url, "assets/social-preview.png")
+    assert tags["og:image:type"] == "image/png" and tags["og:image:alt"].strip()
+    assert (tags["og:image:width"], tags["og:image:height"]) == ("1280", "640")
+    assert tags["twitter:card"] == "summary_large_image"
+    for field in ("title", "description", "image", "image:alt"):
+        assert tags["twitter:" + field] == tags["og:" + field], field
+    assert ImageColor.getrgb(tags["theme-color"]) == FIELD
+    with Image.open(ROOT / tags["apple-touch-icon"].lstrip("/")) as icon:
+        assert icon.format == "PNG" and icon.size == (180, 180)
 
 
 def luminance(color):
@@ -15,8 +54,9 @@ def luminance(color):
 
 
 def check():
+    check_head()
     build = runpy.run_path(str(Path(__file__).with_name("social-preview.py")))
-    path = Path(__file__).resolve().parents[1] / "assets/social-preview.png"
+    path = ROOT / "assets/social-preview.png"
     size = path.stat().st_size
     assert size <= 900_000, size
     with Image.open(path) as im:
