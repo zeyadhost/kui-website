@@ -1,0 +1,85 @@
+Chromium 160.0.8195.19, overlay scrollbars
+1440 900 reduce 4 dialogs 0 shifts 0 failures []
+390 844 reduce 4 dialogs 0 shifts 0 failures []
+1440 900 no-preference 4 dialogs 0 shifts 0 failures []
+390 844 no-preference 4 dialogs 0 shifts 0 failures []
+375 850 reduce 0 dialogs 0 shifts 0 failures []
+414 850 reduce 0 dialogs 0 shifts 0 failures []
+320 850 reduce 0 dialogs 0 shifts 0 failures []
+360 850 reduce 0 dialogs 0 shifts 0 failures []
+540 850 reduce 0 dialogs 0 shifts 0 failures []
+600 850 reduce 0 dialogs 0 shifts 0 failures []
+576 850 reduce 0 dialogs 0 shifts 0 failures []
+428 850 reduce 0 dialogs 0 shifts 0 failures []
+820 850 reduce 0 dialogs 0 shifts 0 failures []
+768 850 reduce 0 dialogs 0 shifts 0 failures []
+1280 850 reduce 0 dialogs 0 shifts 0 failures []
+1024 850 reduce 0 dialogs 0 shifts 0 failures []
+1920 850 reduce 0 dialogs 0 shifts 0 failures []
+
+Chromium 160.0.8195.19, classic scrollbars
+1440 900 reduce 4 dialogs 0 shifts 0 failures []
+390 844 reduce 4 dialogs 0 shifts 0 failures []
+1440 900 no-preference 4 dialogs 0 shifts 0 failures []
+390 844 no-preference 4 dialogs 0 shifts 0 failures []
+375 850 reduce 0 dialogs 0 shifts 0 failures []
+360 850 reduce 0 dialogs 0 shifts 0 failures []
+320 850 reduce 0 dialogs 0 shifts 0 failures []
+414 850 reduce 0 dialogs 0 shifts 0 failures []
+428 850 reduce 0 dialogs 0 shifts 0 failures []
+540 850 reduce 0 dialogs 0 shifts 0 failures []
+600 850 reduce 0 dialogs 0 shifts 0 failures []
+576 850 reduce 0 dialogs 0 shifts 0 failures []
+820 850 reduce 0 dialogs 0 shifts 0 failures []
+1024 850 reduce 0 dialogs 0 shifts 0 failures []
+768 850 reduce 0 dialogs 0 shifts 0 failures []
+1280 850 reduce 0 dialogs 0 shifts 0 failures []
+1920 850 reduce 0 dialogs 0 shifts 0 failures []
+
+Sampled underline position, width, outgoing image opacity and image visibility
+phase trace [
+  [ 336, 66, '1', 'visible', 'hidden' ],
+  [ 336, 66, '1', 'visible', 'visible' ],
+  [
+    373.6822204589844,
+    74.79254150390625,
+    '0.581309',
+    'visible',
+    'visible'
+  ],
+  [
+    407.7437744140625,
+    82.74020385742188,
+    '0.202847',
+    'visible',
+    'visible'
+  ],
+  [
+    423.2724304199219,
+    86.36355590820312,
+    '0.0303063',
+    'visible',
+    'visible'
+  ],
+  [
+    425.99853515625,
+    86.99969482421875,
+    '1.61343e-05',
+    'visible',
+    'visible'
+  ]
+]
+crossfade, moving indicator, Space, image click dismissal and live motion preference passed
+
+Compositing reasons from Chromium's LayerTree at 1440 × 900
+Gallery
+87 2 Has an active accelerated transform animation or transition.
+768 432 Has an active accelerated opacity animation or transition.
+Open
+1440 900 Has an active accelerated opacity animation or transition., Has a backdrop filter.
+1312 738 Has an active accelerated transform animation or transition.
+48 48 Has an active accelerated opacity animation or transition.
+Close
+1440 900 Has an active accelerated opacity animation or transition., Has a backdrop filter.
+1312 738 Has an active accelerated transform animation or transition.
+48 48 Has an active accelerated opacity animation or transition.

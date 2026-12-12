@@ -1,0 +1,26 @@
+Chromium 160.0.8195.19 axe-core 4.14.1
+320 CLS 0 horizontal 320 target issues 0
+360 CLS 0 horizontal 360 target issues 0
+375 CLS 0 horizontal 375 target issues 0
+390 CLS 0 horizontal 390 target issues 0
+tap sizes GitHub 78x48, Download ISO 169x52, host bridge and 283x46 inline, Desktop 66x48, Start menu 87x48, Files 44x48, Full size 350x197, Full size 350x197, Full size 350x197, Full size 350x197, this heap monit 124x20 inline, SHA256SUMS 114x21 inline, Copy checksum command 48x48, Copy QEMU command 48x48, Copy Terminal command 48x48, Source code 171x48, Release notes 171x48, Buildathon entr 171x48, Licences 171x48
+axe [42,[],[]]
+tab Skip to content > GitHub > Download ISO > host bridge and an OpenUI Gateway key > Desktop > Open the desktop capture at full size > Open the OpenUI example at full size > Read the OpenUI source for this heap monitor > SHA256SUMS > Copy checksum command > Copy QEMU command > Copy Terminal command > Source code > Release notes > Buildathon entry > Licences
+Denied selection sha256sum -c --ignore-missing SHA256SUMS
+414 CLS 0 horizontal 414 target issues 0
+428 CLS 0 horizontal 428 target issues 0
+540 CLS 0 horizontal 540 target issues 0
+576 CLS 0 horizontal 576 target issues 0
+600 CLS 0 horizontal 600 target issues 0
+768 CLS 0 horizontal 768 target issues 0
+820 CLS 0 horizontal 820 target issues 0
+1024 CLS 0 horizontal 1024 target issues 0
+1280 CLS 0 horizontal 1280 target issues 0
+1440 CLS 0 horizontal 1440 target issues 0
+tap sizes GitHub 78x48, Download ISO 198x52, host bridge and 290x20 inline, Desktop 66x48, Start menu 87x48, Files 44x48, Full size 768x432, Full size 768x432, Full size 768x432, Full size 768x432, this heap monit 124x20 inline, SHA256SUMS 114x21 inline, Copy checksum command 48x48, Copy QEMU command 48x48, Copy Terminal command 48x48, Source code 93x48, Release notes 103x48, Buildathon entr 118x48, Licences 65x48
+axe [42,[],[]]
+tab Skip to content > GitHub > Download ISO > host bridge and an OpenUI Gateway key > Desktop > Open the desktop capture at full size > Open the OpenUI example at full size > Read the OpenUI source for this heap monitor > SHA256SUMS > Copy checksum command > Copy QEMU command > Copy Terminal command > Source code > Release notes > Buildathon entry > Licences
+Denied selection sha256sum -c --ignore-missing SHA256SUMS
+1920 CLS 0 horizontal 1920 target issues 0
+No script 4 figures 3 commands
+[]

@@ -1,0 +1,40 @@
+:root {
+  --color-paper: #F7FAF9;
+  --color-desktop: #126864;
+  --color-chrome: #DFE9E8;
+  --color-surface: #EDF3F2;
+  --color-ink: #172F33;
+  --color-muted: #475F62;
+  --color-rule: #BACDCC;
+  --color-accent: #006C65;
+  --color-accent-ink: #F6FCFA;
+  --color-focus: #254B50;
+  --color-selection: #B9E4DB;
+  --color-scrim: #172F33E6;
+  --color-scrim-blur: #172F33BF;
+
+  --font-display: Allo, "Allo fallback", sans-serif;
+  --font-body: var(--font-display);
+  --font-outlier: "JetBrains Mono", monospace;
+  --text-display: clamp(3.75rem, 9vw, 5.125rem);
+  --text-lead: clamp(1.875rem, 4.25vw, 2.75rem);
+  --text-section: clamp(1.875rem, 4vw, 2.5rem);
+  --text-md: 1.125rem;
+  --text-sm: 1rem;
+  --text-xs: 0.9375rem;
+
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --section-gap: 120px;
+  --container: 48rem;
+  --gutter: clamp(20px, 5vw, 40px);
+  --radius: 6px;
+}

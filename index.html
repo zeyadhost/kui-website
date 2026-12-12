@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7FAF9">
+  <title>kui</title>
+  <meta property="og:title" content="kui">
+  <meta name="twitter:title" content="kui">
+  <meta name="description" content="Download kui, an experimental Rust operating system that draws windows from OpenUI Lang, and boot the x86-64 ISO in QEMU.">
+  <link rel="canonical" href="https://kernelui.pages.dev/">
+  <link rel="icon" type="image/svg+xml" href="kui.svg">
+  <link rel="stylesheet" href="fonts/type.css" fetchpriority="high">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="site.css">
+  <script>
+    // Start decoding both local WOFF2 subsets before the first line of text.
+    document.fonts.load("400 18px Allo");
+    document.fonts.load("400 16px JetBrains Mono");
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main class="container" id="main">
+    <section class="hero" aria-label="Download kui">
+      <div class="mast">
+        <h1 translate="no"><img src="kui.svg" width="64" height="64" alt="">kui</h1>
+        <a class="source" href="https://github.com/zeyadhost/kui" translate="no">
+          <img src="github.svg" width="20" height="20" alt="">GitHub
+        </a>
+      </div>
+      <p class="lead">An experimental Rust OS that turns prompts into windows.</p>
+      <div class="release">
+        <a class="download" href="https://github.com/zeyadhost/kui/releases/download/v0.2.0/kui-v0.2.0-x86_64.iso">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/>
+          </svg>
+          Download ISO
+        </a>
+        <span class="details" translate="no"><span>v0.2.0</span><span>28.3&nbsp;MB</span><span>x86-64</span></span>
+      </div>
+      <p class="note">Live prompts need a <a href="https://github.com/zeyadhost/kui#openui-and-the-host-bridge">host bridge and an <span translate="no">OpenUI&nbsp;Gateway</span> key</a>.</p>
+
+      <div class="gallery" role="group" aria-label="kui v0.2.0 in QEMU">
+        <div role="tablist" aria-label="Desktop captures" hidden>
+          <button type="button" role="tab" id="tab-desktop" aria-controls="desktop">Desktop</button>
+          <button type="button" role="tab" id="tab-start" aria-controls="start">Start menu</button>
+          <button type="button" role="tab" id="tab-files" aria-controls="files">Files</button>
+        </div>
+        <div class="capture" id="desktop">
+          <figure>
+            <a href="captures/desktop.png" aria-label="Open the desktop capture at full size">
+              <span class="expand" aria-hidden="true">
+                <span>Full size</span>
+                <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
+              </span>
+              <img src="captures/desktop.png" width="1280" height="720" fetchpriority="high"
+                alt="The teal Compact desktop with System, a terminal showing HELLO and a white horse rearing in a 3D window.">
+            </a>
+            <figcaption>The CPU draws this horse in QEMU.</figcaption>
+          </figure>
+        </div>
+        <div class="capture" id="start">
+          <figure>
+            <a href="captures/start.png" aria-label="Open the Start menu capture at full size">
+              <span class="expand" aria-hidden="true">
+                <span>Full size</span>
+                <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
+              </span>
+              <img src="captures/start.png" width="1280" height="720" loading="lazy"
+                alt="Start opens in one column above the taskbar, with Run selected and the System window behind it.">
+            </a>
+            <figcaption>The Start menu on a fresh boot of Compact in QEMU.</figcaption>
+          </figure>
+        </div>
+        <div class="capture" id="files">
+          <figure>
+            <a href="captures/files-selection.png" aria-label="Open the Files capture at full size">
+              <span class="expand" aria-hidden="true">
+                <span>Full size</span>
+                <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
+              </span>
+              <img src="captures/files-selection.png" width="1280" height="720" loading="lazy"
+                alt="A mint selection and a separate keyboard focus outline around the projects folder in Files.">
+            </a>
+            <figcaption>Files in QEMU, after running <code translate="no">files -g</code> and creating a folder.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <script>
+        // Without script the figures stay in reading order, each linked to its PNG.
+        const tablist = document.querySelector('[role="tablist"]');
+        const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+        const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+        const underline = document.createElement('span');
+        underline.className = 'underline';
+        let fade;
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        const easing = 'cubic-bezier(0.3, 0, 0.2, 1)';
+        reducedMotion.addEventListener('change', () => {
+          if (reducedMotion.matches) document.getAnimations().forEach(animation => animation.finish());
+        });
+
+        function selectCapture(index) {
+          const previous = tabs.indexOf(underline.parentElement);
+          if (previous === index) return;
+          const animate = previous >= 0 && !reducedMotion.matches;
+          const from = animate && underline.getBoundingClientRect();
+          underline.getAnimations().forEach(animation => animation.cancel());
+          fade?.cancel();
+          tabs.forEach((tab, i) => {
+            tab.setAttribute('aria-selected', i === index);
+            tab.tabIndex = i === index ? 0 : -1;
+            panels[i].inert = i !== index;
+            panels[i].classList.remove('leaving');
+          });
+          tabs[index].append(underline);
+          if (!animate) return;
+
+          const to = underline.getBoundingClientRect();
+          const offset = `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})`;
+          const timing = { duration: 180, easing };
+          underline.animate({ transform: [offset, 'none'] }, timing);
+
+          // Fade the previous image over the opaque next image, without a dip to white.
+          const old = panels[previous];
+          old.classList.add('leaving');
+          fade = old.querySelector('img').animate({ opacity: [1, 0] }, timing);
+          fade.onfinish = () => old.classList.remove('leaving');
+        }
+
+        function activate(index) {
+          selectCapture(index);
+          tabs[index].focus({ preventScroll: true });
+          const url = new URL(location.href);
+          if (index) url.searchParams.set('view', panels[index].id);
+          else url.searchParams.delete('view');
+          if (location.protocol !== 'file:') history.replaceState(null, '', url);
+        }
+
+        tabs.forEach((tab, i) => {
+          tab.dataset.label = tab.textContent;
+          panels[i].setAttribute('role', 'tabpanel');
+          panels[i].setAttribute('aria-labelledby', tab.id);
+          tab.addEventListener('click', () => activate(i));
+          tab.addEventListener('keydown', event => {
+            const keys = {
+              ArrowRight: (i + 1) % tabs.length,
+              ArrowLeft: (i + tabs.length - 1) % tabs.length,
+              Home: 0,
+              End: tabs.length - 1,
+            };
+            if (!Object.hasOwn(keys, event.key)) return;
+            event.preventDefault();
+            activate(keys[event.key]);
+          });
+        });
+
+        const requested = new URLSearchParams(location.search).get('view');
+        selectCapture(Math.max(0, panels.findIndex(panel => panel.id === requested)));
+        tablist.hidden = false;
+      </script>
+    </section>
+
+    <section class="prose" aria-labelledby="openui">
+      <h2 id="openui">How kui draws a window</h2>
+      <p><span translate="no">kui</span> has its own kernel, shell and window manager, built from scratch for x86-64. It boots from USB and runs some static Linux binaries.</p>
+      <p>The AI layer is thin. A model describes a window in <span translate="no">OpenUI Lang</span>. The kernel reads live values and draws controls straight into the framebuffer.</p>
+      <figure class="example">
+        <a href="captures/heap.png" aria-label="Open the OpenUI example at full size">
+          <span class="expand" aria-hidden="true">
+            <span>Full size</span>
+            <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
+          </span>
+          <img src="captures/heap.png" width="1280" height="720" loading="lazy"
+            alt="A heap monitor showing three peaks in memory use, beside the nine lines of OpenUI Lang that define it.">
+        </a>
+        <figcaption>In QEMU, <a href="heap.oui.txt" aria-label="Read the OpenUI source for this heap monitor">this heap monitor</a> kept updating after the serial link closed. Each peak marks a <code translate="no">horse</code> launch.</figcaption>
+      </figure>
+    </section>
+
+    <section class="guide" aria-labelledby="boot">
+      <h2 id="boot">Run kui in QEMU</h2>
+      <ol role="list">
+        <li>
+          <p>Save <a href="https://github.com/zeyadhost/kui/releases/download/v0.2.0/SHA256SUMS" translate="no">SHA256SUMS</a> beside the ISO, then check the download.</p>
+          <pre><code translate="no"><span>sha256sum -c</span> <span>--ignore-missing SHA256SUMS</span></code></pre>
+        </li>
+        <li>
+          <p>Boot Compact in QEMU.</p>
+          <pre><code translate="no"><span>qemu-system-x86_64</span> <span>-m 512 -smp 2</span> <span>-cdrom</span> <span>kui-v0.2.0-x86_64.iso</span> <span>-boot order=d</span></code></pre>
+          <p class="note">Rebooting clears <code translate="no">/home</code> in this setup.</p>
+        </li>
+        <li>
+          <p>In kui, press <kbd translate="no">F3</kbd> for Terminal. This prints <code translate="no">HELLO</code>.</p>
+          <pre><code translate="no">echo hello | uppercase</code></pre>
+        </li>
+      </ol>
+    </section>
+
+    <section class="limits" aria-labelledby="limits">
+      <h2 id="limits">Graphics and shell limits</h2>
+      <ul role="list">
+        <li>QEMU’s optional helper uses the host GPU. There’s no bare-metal GPU driver.</li>
+        <li>One Intel GPU probe on a laptop reported “GGTT occupied”. No log was saved.</li>
+        <li>The shell special-cases <code translate="no">ls /home</code>. Adding <code translate="no">-l</code> runs <code translate="no">/bin/ls</code>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p class="video">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M2 4h16v12H2zM2 8h4m-4 4h4m8-4h4m-4 4h4M6 4v12m8-12v12"/>
+      </svg>
+      Demo video coming soon
+    </p>
+    <nav aria-label="Project links">
+      <a href="https://github.com/zeyadhost/kui">Source code</a>
+      <a href="https://github.com/zeyadhost/kui/releases/tag/v0.2.0">Release notes</a>
+      <a href="https://www.burnthechat.com/?project=f0910e2a-63fe-4180-8d26-2dbf78d54237">Buildathon entry</a>
+      <a href="https://github.com/zeyadhost/kui#licenses">Licences</a>
+    </nav>
+  </footer>
+
+  <dialog id="viewer" aria-label="Full-size capture">
+    <div class="scrim" aria-hidden="true"></div>
+    <button type="button" class="viewer-close" aria-label="Close full-size capture" autofocus>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 5l14 14M19 5 5 19"/>
+      </svg>
+    </button>
+  </dialog>
+  <script src="viewer.js"></script>
+  <template id="copy">
+    <button type="button" class="copy" aria-label="Copy command">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M7 7h10v10H7zM3 13V3h10"/>
+      </svg>
+    </button>
+    <span role="status"></span>
+  </template>
+  <script src="copy.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html {
+  scroll-padding-top: var(--space-md);
+  scrollbar-color: var(--color-muted) var(--color-paper);
+  font-synthesis: none;
+  font-optical-sizing: auto;
+}
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 400 var(--text-md)/1.65 var(--font-body);
+  font-variation-settings: "ROND" 30;
+  caret-color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { color: var(--color-ink); background: var(--color-selection); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+a, button {
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: var(--color-selection);
+}
+a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover, a:active { text-decoration-thickness: 2px; color: var(--color-ink); }
+button {
+  font: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+button:disabled { opacity: .55; cursor: not-allowed; }
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 320;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+h1, h2, p, figure, ol, pre { margin: 0; }
+p, li, figcaption { text-wrap: pretty; }
+img, svg { display: block; max-width: 100%; flex-shrink: 0; }
+img { height: auto; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.6; }
+code { font: 400 .9em/1.6 var(--font-outlier); }
+[hidden] { display: none !important; }
+.container {
+  max-width: var(--container);
+  width: calc(100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+.skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-xs);
+  left: var(--gutter);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-surface);
+}
+@media (pointer: fine) {
+  html { overscroll-behavior: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
