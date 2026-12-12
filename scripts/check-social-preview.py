@@ -1,5 +1,6 @@
-"""Check the static sharing tags and the PNGs they reference."""
+"""Check the static sharing tags, Discord component embed and preview images."""
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import runpy
 from urllib.parse import urljoin, urlsplit
@@ -15,6 +16,8 @@ class Head(HTMLParser):
     def __init__(self):
         super().__init__()
         self.tags = {}
+        self.discord = None
+        self.in_discord = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -25,11 +28,53 @@ class Head(HTMLParser):
                 self.tags[key] = attrs["content"]
         elif tag == "link" and attrs.get("rel") in ("canonical", "apple-touch-icon"):
             self.tags[attrs["rel"]] = attrs["href"]
+        elif tag == "script" and attrs.get("id") == "discord:component-embed":
+            assert self.discord is None, "Duplicate Discord embed"
+            assert attrs["type"] == "application/json" and "src" not in attrs
+            self.discord = ""
+            self.in_discord = True
+
+    def handle_data(self, data):
+        if self.in_discord:
+            self.discord += data
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_discord = False
+
+
+def check_discord(raw, tags):
+    assert raw, "Missing inline Discord embed in head"
+    # Measure the bytes Discord receives, including whitespace and JSON escapes.
+    size = len(raw.encode("utf-8"))
+    assert size < 3000, size
+    payload = json.loads(raw)
+    assert set(payload) == {"component"}
+    container = payload["component"]
+    assert set(container) == {"type", "accent_color", "components"}
+    assert container["type"] == 17 and container["accent_color"] == int.from_bytes(bytes(FIELD), "big")
+    text, gallery, row = container["components"]
+    assert [text["type"], gallery["type"], row["type"]] == [10, 12, 1]
+    assert set(text) == {"type", "content"} and set(gallery) == {"type", "items"}
+    assert text["content"].startswith(f"# [{tags['og:title']}]({tags['canonical']})\n")
+    item, = gallery["items"]
+    assert item["media"]["url"] == tags["og:image"]
+    assert item["description"] == tags["og:image:alt"]
+    assert set(row) == {"type", "components"}
+    buttons = row["components"]
+    assert [b["label"] for b in buttons] == ["Vote on Burn The Chat", "Source on GitHub"]
+    for button in buttons:
+        assert set(button) == {"type", "style", "label", "url"}
+        assert button["type"] == 2 and button["style"] == 5
+        url = urlsplit(button["url"])
+        assert url.scheme == "https" and url.hostname
+    print(f"Discord component embed  {size} bytes")
 
 
 def check_head():
     head = Head()
-    head.feed((ROOT / "index.html").read_text().split("</head>", 1)[0])
+    head.feed((ROOT / "index.html").read_bytes().decode("utf-8").split("</head>", 1)[0])
+    head.close()
     tags = head.tags
     url = tags["canonical"]
     assert urlsplit(url).scheme == "https" and urlsplit(url).hostname
@@ -43,6 +88,7 @@ def check_head():
     for field in ("title", "description", "image", "image:alt"):
         assert tags["twitter:" + field] == tags["og:" + field], field
     assert ImageColor.getrgb(tags["theme-color"]) == FIELD
+    check_discord(head.discord, tags)
     with Image.open(ROOT / tags["apple-touch-icon"].lstrip("/")) as icon:
         assert icon.format == "PNG" and icon.size == (180, 180)
 
