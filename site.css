@@ -1,7 +1,7 @@
 /* Hallmark · shape: Long Document · genre: modern-minimal · theme: custom · job: try · idea: "Boot the desktop shown here and run the command in its terminal." · vibe: "A working desktop beside its manual"
- * paper: #F7FAF9 · accent: #006C65 · display: Allo · body: Allo · hero: release above the framebuffer · nav: one source link beside the name · footer: colophon · imagery: the product in QEMU · signature: CPU horse above a live shell
+ * paper: #0F1C1E · accent: #75DBCC · display: Allo · body: Allo · hero: release above the framebuffer · nav: theme and source beside the name · footer: colophon · imagery: the product in QEMU · signature: CPU horse above a live shell
  * hero-review: fix · 3 findings · 3 resolved · finish-review: subagent · 3 findings · 3 resolved · gap: none
- * axes: light/grotesk-sans/chromatic-teal · posture: restrained · brand: kui (DESIGN.md) · contrast: pass · fold: pass · v2.0.0 */
+ * axes: dark/grotesk-sans/chromatic-teal · posture: restrained · brand: kui (DESIGN.md) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 · weakest: E, put each native pixel capture behind a direct full-size link for phones. */
 
 .hero { padding-top: var(--space-xl); }
@@ -9,15 +9,29 @@
   display: flex;
   align-items: center;
 }
-.mast { justify-content: space-between; }
+.mast { gap: var(--space-sm); }
 h1, h2, .lead { color: var(--color-heading); }
 h1 {
+  margin-right: auto;
   gap: var(--space-sm);
   font-size: var(--text-display);
   line-height: 1;
   letter-spacing: -.04em;
 }
 h1 img { width: .8em; margin-left: -.05em; }
+#theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+}
+#theme-toggle svg { fill: currentColor; stroke: none; }
+#theme-toggle[aria-pressed="true"] .moon,
+#theme-toggle[aria-pressed="false"] .sun { display: none; }
+#theme-toggle:hover { background: var(--color-surface); }
+#theme-toggle:active { background: var(--color-chrome); }
 .source {
   min-height: 48px;
   gap: var(--space-xs);

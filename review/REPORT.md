@@ -2,14 +2,20 @@
 
 12 December 2026 · [Open the site](../index.html) · [Deployment notes](../DEPLOY.md) · [Font comparison](../FONTS.md) · [Claim audit](../CLAIMS.md)
 
-## System theme and capture tabs
+## Dark default and theme button
 
 | Firefox at 1× | Light | Dark |
 | --- | --- | --- |
 | 1440 × 900 viewport | [Full page](kui-1440.png) | [Full page](firefox-dark-1440.png) |
 | 390 × 844 viewport | [Full page](kui-390.png) | [Full page](firefox-dark-390.png) |
 
-I set `layout.css.prefers-color-scheme.content-override` to `0` in Firefox 161.0.1 for dark and `1` for light. The media query matched each setting at both widths. Both fonts loaded before capture. The full pages measured 1440 × 3078 and 390 × 2723 pixels in both themes.
+The site starts dark, regardless of the system preference. The pixel icon before GitHub shows the other theme. The button’s accessible name stays “Dark mode” and its pressed state tracks whether dark mode is on. Tab reaches it immediately after the skip link. A 2 px ring follows keyboard focus. The target measured 44 × 44 CSS px, centred on the GitHub icon at both widths.
+
+- In Firefox 161.0.1, I forced the system preference with `layout.css.prefers-color-scheme.content-override`. The dark screenshots show a first visit with the browser set to light (`1`). The light screenshots show a saved choice after a reload with the browser set to dark (`0`). Both local fonts loaded. The full pages measure 1440 × 3078 and 390 × 2723 pixels.
+- Click, Enter, Space and simulated touch all switched themes. The choice survived a reload in either direction. Changing the system setting had no effect. When storage was blocked or full, the button still worked for the current visit. With JavaScript off, the button stays hidden and the page stays dark.
+- The head script reads `kui-theme` from localStorage before the stylesheets. I disabled Chromium’s cache, delayed all four stylesheets by 450 ms and tested fresh contexts at each width with no saved value, saved dark and saved light. Each ran with the opposite system preference. All six loads had the intended theme before first paint. The first ten rendered frames of each load had the correct background and pressed state.
+
+## Capture tabs and viewer
 
 The tabs have no fill on selection, hover, press or tap. The 2 px underline follows the selection. The hit targets matched [the previous version](https://github.com/zeyadhost/kui-website/commit/06f5a628425c1b9f3ee3b8fa00edc419991e15c7) at both widths in both themes.
 
@@ -26,7 +32,7 @@ The dark viewer dims the page with an 85% teal-black scrim. Chromium also blurre
 
 [Desktop overlay](overlay-1440.png) · [Phone overlay](overlay-390.png) · [Interaction and compositor checks](motion-checks.txt)
 
-The document, Open Graph and Twitter titles each read `kui`. The browser theme colour follows the system setting. The desktop gallery uses a 180 ms crossfade and moving underline. All four images expand in place and return to their original slot over 260 ms. Both effects use `cubic-bezier(0.3, 0, 0.2, 1)` with no delay. Chromium reported accelerated transform and opacity layers for the gallery, expanded image, close button and scrim. The blur radius stays fixed.
+The document, Open Graph and Twitter titles each read `kui`. The browser theme colour follows the page setting. The desktop gallery uses a 180 ms crossfade and moving underline. All four images expand in place and return to their original slot over 260 ms. Both effects use `cubic-bezier(0.3, 0, 0.2, 1)` with no delay. Chromium reported accelerated transform and opacity layers for the gallery, expanded image, close button and scrim. The blur radius stays fixed.
 
 - All 32 open and close cycles passed across four captures, two viewport sizes, two scrollbar modes and two motion preferences. Click, Enter and Space opened the viewer. Clicking the backdrop, the image or the X closed it. Escape and keyboard activation of the X also worked.
 - Focus moved to the X and returned to the exact trigger. Wheel, Page Down and simulated touch input left the page in place. Scrolling resumed after dismissal.
@@ -60,20 +66,20 @@ The [audit](../CLAIMS.md) maps each claim to the code, release or recorded obser
 
 ## Web Design Guidelines 1.1.0
 
-The review used the bundled guidelines at `434b7f9`. The [original browser log](browser-checks.txt) records the baseline. Chromium 160.0.8195.19 ran at 15 widths from 320 through 1920 CSS px. These are browser checks on a desktop host. They do not cover a physical phone or a screen reader.
+The review used the bundled guidelines at `434b7f9`. The [browser log](browser-checks.txt) records focus order, target sizes, cold loads and theme checks. Chromium 160.0.8195.19 ran at 15 widths from 320 through 1920 CSS px. These are browser checks on a desktop host. They do not cover a physical phone or a screen reader.
 
 | Location | Review result |
 | --- | --- |
-| `index.html:25–50` | Skip link comes first. Tab then reaches GitHub, the download, the bridge link and the selected capture tab. |
-| `index.html:92–163` | Left and Right wrap the tab selection. Home and End select the endpoints. Focus follows selection. The URL restores the active panel on reload. |
-| `index.html:171–224` | Tab proceeds through the two visible full-size images, monitor source, checksum, three copy buttons and four footer links. All 16 stops were reached in order. |
+| `index.html:38–89` | Skip link comes first. Tab then reaches the theme button, GitHub, the download, the bridge link and the selected capture tab. |
+| `index.html:131–202` | Left and Right wrap the tab selection. Home and End select the endpoints. Focus follows selection. The URL restores the active panel on reload. |
+| `index.html:210–263` | Tab proceeds through the two visible full-size images, monitor source, checksum, three copy buttons and four footer links. All 17 stops were reached in order. |
 | `base.css:19,73` | A visible 2 px focus outline appeared at every stop. No animation ran with reduced motion enabled. There is no scroll animation or autoplay. |
-| `site.css:42,71,207,269,318` | The smallest standalone target measured 44 × 48 px. The copy buttons and viewer X measured 48 × 48 px. Inline text links are underlined. |
-| `index.html:14–22,59–88,177` | All images reserve their dimensions. The first desktop image has high fetch priority. The two WOFF2 subsets arrive together in the local stylesheet and start decoding in the head. No third-party requests occurred during page load. |
+| `site.css:22,56,85,221,283,332` | The theme button measured 44 × 44 px and the smallest tab measured 44 × 48 px. The copy buttons and viewer X measured 48 × 48 px. Inline text links are underlined. |
+| `index.html:27–35,98–127,216` | All images reserve their dimensions. The first desktop image has high fetch priority. The two WOFF2 subsets arrive together in the local stylesheet and start decoding in the head. No third-party requests occurred during page load. |
 | `copy.js:1–23` | All three clipboard results matched the commands byte for byte. Denying clipboard access selected the text and announced manual copying. With JavaScript off, all four figures and all three commands remain readable. |
-| `index.html:168,185,204` | Kept sentence case for the guide headings to match the project’s documentation and the Humanizer review. This is a deliberate exception to the guideline’s title-case preference. |
+| `index.html:207,224,243` | Kept sentence case for the guide headings to match the project’s documentation and the Humanizer review. This is a deliberate exception to the guideline’s title-case preference. |
 
-Cumulative layout shift measured **0** at every width, including a 500 ms delay on the font stylesheet at 390 and 1440. No horizontal overflow or undersized standalone target was detected. At 1440 and 390 px in each theme, axe-core 4.14.1 passed 43 checks on the page and 18 in the open viewer, with zero violations or incomplete results.
+Cumulative layout shift measured **0** at every width, including a 500 ms delay on the font stylesheet at 390 and 1440. No horizontal overflow or undersized standalone target was detected. At both widths, axe-core 4.14.1 passed 42 checks on initial load. After interaction in each theme it passed 43 page checks and 18 in the viewer, with zero violations or incomplete results.
 
 ## Contrast
 
@@ -84,9 +90,9 @@ I calculated WCAG relative luminance from the sRGB values in [tokens.css](../tok
 | Use | Foreground | Background | Ratio |
 | --- | --- | --- | ---: |
 | Headings, lead, selected or hovered tab and underline | #10272B | #F7FAF9 | 14.84:1 |
-| Body, GitHub link and icon, links on hover | #172F33 | #F7FAF9 | 13.41:1 |
-| Commands, focused skip link and viewer X | #172F33 | #EDF3F2 | 12.55:1 |
-| F3 key, hovered or pressed copy button and X | #172F33 | #DFE9E8 | 11.38:1 |
+| Body, theme icon, GitHub and hovered links | #172F33 | #F7FAF9 | 13.41:1 |
+| Commands, hovered theme icon, focused skip link and viewer X | #172F33 | #EDF3F2 | 12.55:1 |
+| F3 key, pressed theme icon, hovered or pressed copy button and X | #172F33 | #DFE9E8 | 11.38:1 |
 | Selected text | #172F33 | #B9E4DB | 10.18:1 |
 | Captions, details, notes, inactive tabs, step numbers, footer and scrollbar | #475F62 | #F7FAF9 | 6.49:1 |
 | Copy icon | #475F62 | #EDF3F2 | 6.07:1 |
@@ -109,9 +115,9 @@ I calculated WCAG relative luminance from the sRGB values in [tokens.css](../tok
 | Use | Foreground | Background | Ratio |
 | --- | --- | --- | ---: |
 | Headings, lead, selected or hovered tab and underline | #F1FAF8 | #0F1C1E | 16.40:1 |
-| Body, GitHub link and icon, links on hover | #CADBD9 | #0F1C1E | 12.15:1 |
-| Commands, focused skip link and viewer X | #CADBD9 | #192B2E | 10.27:1 |
-| F3 key, hovered or pressed copy button and X | #CADBD9 | #263E41 | 7.93:1 |
+| Body, theme icon, GitHub and hovered links | #CADBD9 | #0F1C1E | 12.15:1 |
+| Commands, hovered theme icon, focused skip link and viewer X | #CADBD9 | #192B2E | 10.27:1 |
+| F3 key, pressed theme icon, hovered or pressed copy button and X | #CADBD9 | #263E41 | 7.93:1 |
 | Selected text | #CADBD9 | #295954 | 5.52:1 |
 | Captions, details, notes, inactive tabs, step numbers, footer and scrollbar | #9FB9B8 | #0F1C1E | 8.39:1 |
 | Copy icon | #9FB9B8 | #192B2E | 7.09:1 |

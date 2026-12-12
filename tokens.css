@@ -1,24 +1,24 @@
 :root {
-  color-scheme: light dark;
-  --color-paper: #F7FAF9;
-  --color-desktop: #126864;
-  --color-chrome: #DFE9E8;
-  --color-surface: #EDF3F2;
-  --color-heading: #10272B;
-  --color-ink: #172F33;
-  --color-muted: #475F62;
-  --color-rule: #BACDCC;
-  --color-accent: #006C65;
-  --color-accent-ink: #F6FCFA;
-  --color-accent-hover: var(--color-focus);
-  --color-accent-press: var(--color-ink);
-  --color-focus: #254B50;
-  --color-selection: #B9E4DB;
-  --color-status: var(--color-ink);
-  --color-status-ink: var(--color-paper);
-  --color-scrim: #172F33E6;
-  --color-scrim-blur: #172F33BF;
-  --scrim-filter: blur(10px);
+  color-scheme: dark;
+  --color-paper: #0F1C1E;
+  --color-desktop: #67BFB5;
+  --color-surface: #192B2E;
+  --color-chrome: #263E41;
+  --color-heading: #F1FAF8;
+  --color-ink: #CADBD9;
+  --color-muted: #9FB9B8;
+  --color-rule: #365154;
+  --color-accent: #75DBCC;
+  --color-accent-ink: #092B2B;
+  --color-accent-hover: #9AE9DD;
+  --color-accent-press: #58BFAF;
+  --color-focus: #A0F1E4;
+  --color-selection: #295954;
+  --color-status: var(--color-chrome);
+  --color-status-ink: var(--color-heading);
+  --color-scrim: #061112F2;
+  --color-scrim-blur: #061112D9;
+  --scrim-filter: blur(12px);
 
   --font-display: Allo, "Allo fallback", sans-serif;
   --font-body: var(--font-display);
@@ -46,26 +46,25 @@
   --radius: 6px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-paper: #0F1C1E;
-    --color-desktop: #67BFB5;
-    --color-surface: #192B2E;
-    --color-chrome: #263E41;
-    --color-heading: #F1FAF8;
-    --color-ink: #CADBD9;
-    --color-muted: #9FB9B8;
-    --color-rule: #365154;
-    --color-accent: #75DBCC;
-    --color-accent-ink: #092B2B;
-    --color-accent-hover: #9AE9DD;
-    --color-accent-press: #58BFAF;
-    --color-focus: #A0F1E4;
-    --color-selection: #295954;
-    --color-status: var(--color-chrome);
-    --color-status-ink: var(--color-heading);
-    --color-scrim: #061112F2;
-    --color-scrim-blur: #061112D9;
-    --scrim-filter: blur(12px);
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-paper: #F7FAF9;
+  --color-desktop: #126864;
+  --color-chrome: #DFE9E8;
+  --color-surface: #EDF3F2;
+  --color-heading: #10272B;
+  --color-ink: #172F33;
+  --color-muted: #475F62;
+  --color-rule: #BACDCC;
+  --color-accent: #006C65;
+  --color-accent-ink: #F6FCFA;
+  --color-accent-hover: var(--color-focus);
+  --color-accent-press: var(--color-ink);
+  --color-focus: #254B50;
+  --color-selection: #B9E4DB;
+  --color-status: var(--color-ink);
+  --color-status-ink: var(--color-paper);
+  --color-scrim: #172F33E6;
+  --color-scrim-blur: #172F33BF;
+  --scrim-filter: blur(10px);
 }
