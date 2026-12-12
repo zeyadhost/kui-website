@@ -1,7 +1,7 @@
 /* Hallmark · shape: Long Document · genre: modern-minimal · theme: custom · job: try · idea: "Boot the desktop shown here and run the command in its terminal." · vibe: "A working desktop beside its manual"
- * paper: #F7FAF9 · accent: #006C65 · display: Allo · body: Allo · hero: release above the framebuffer · nav: one source link beside the name · footer: colophon · imagery: the product in QEMU · signature: CPU horse above a live shell
+ * paper: #0F1C1E · accent: #75DBCC · display: Allo · body: Allo · hero: release above the framebuffer · nav: theme and source beside the name · footer: colophon · imagery: the product in QEMU · signature: CPU horse above a live shell
  * hero-review: fix · 3 findings · 3 resolved · finish-review: subagent · 3 findings · 3 resolved · gap: none
- * axes: light/grotesk-sans/chromatic-teal · posture: restrained · brand: kui (DESIGN.md) · contrast: pass · fold: pass · v2.0.0 */
+ * axes: dark/grotesk-sans/chromatic-teal · posture: restrained · brand: kui (DESIGN.md) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 · weakest: E, put each native pixel capture behind a direct full-size link for phones. */
 
 .hero { padding-top: var(--space-xl); }
@@ -9,14 +9,29 @@
   display: flex;
   align-items: center;
 }
-.mast { justify-content: space-between; }
+.mast { gap: var(--space-sm); }
+h1, h2, .lead { color: var(--color-heading); }
 h1 {
+  margin-right: auto;
   gap: var(--space-sm);
   font-size: var(--text-display);
   line-height: 1;
   letter-spacing: -.04em;
 }
 h1 img { width: .8em; margin-left: -.05em; }
+#theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+}
+#theme-toggle svg { fill: currentColor; stroke: none; }
+#theme-toggle[aria-pressed="true"] .moon,
+#theme-toggle[aria-pressed="false"] .sun { display: none; }
+#theme-toggle:hover { background: var(--color-surface); }
+#theme-toggle:active { background: var(--color-chrome); }
 .source {
   min-height: 48px;
   gap: var(--space-xs);
@@ -50,8 +65,8 @@ h1 img { width: .8em; margin-left: -.05em; }
   line-height: 1.3;
   white-space: nowrap;
 }
-.download:hover { background: var(--color-focus); color: var(--color-accent-ink); }
-.download:active { background: var(--color-ink); color: var(--color-accent-ink); }
+.download:hover { background: var(--color-accent-hover); color: var(--color-accent-ink); }
+.download:active { background: var(--color-accent-press); color: var(--color-accent-ink); }
 .details, .note, figcaption { color: var(--color-muted); font-size: var(--text-sm); }
 .details { font-variant-numeric: tabular-nums; line-height: 1; }
 .details span + span {
@@ -74,12 +89,13 @@ h1 img { width: .8em; margin-left: -.05em; }
   font-size: var(--text-sm);
   color: var(--color-muted);
   border-bottom: 2px solid transparent;
+  -webkit-tap-highlight-color: transparent;
   white-space: nowrap;
 }
-[role="tab"][aria-selected="true"] {
-  color: var(--color-ink);
-  font-weight: 560;
+[role="tab"]:is([aria-selected="true"], :hover, :active) {
+  color: var(--color-heading);
 }
+[role="tab"][aria-selected="true"] { font-weight: 560; }
 /* Reserve the selected label's width without changing the visible type. */
 [role="tab"]::before {
   content: attr(data-label);
@@ -92,12 +108,11 @@ h1 img { width: .8em; margin-left: -.05em; }
   position: absolute;
   inset: auto 0 -2px;
   height: 2px;
-  background: var(--color-ink);
+  background: currentColor;
   transform-origin: left;
   pointer-events: none;
 }
-[role="tab"]:hover, [role="tab"]:active { color: var(--color-ink); background: var(--color-chrome); }
-[role="tab"]:focus-visible { outline-offset: -2px; }
+[role="tab"]:focus-visible { outline-offset: 2px; }
 figure > a { display: block; background: var(--color-surface); }
 figure > a, figure img { border-radius: var(--radius); }
 figure > a:hover, figure > a:active { outline: 2px solid var(--color-focus); outline-offset: 3px; }
@@ -186,8 +201,8 @@ figure > a[aria-expanded="true"] { opacity: 0; }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .scrim {
     background: var(--color-scrim-blur);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: var(--scrim-filter);
+    backdrop-filter: var(--scrim-filter);
   }
 }
 #viewer img {
@@ -281,8 +296,8 @@ pre code { text-wrap: balance; }
   position: absolute;
   top: 100%;
   right: 0;
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-status);
+  color: var(--color-status-ink);
   padding: var(--space-xs) var(--space-sm);
   font: 400 var(--text-xs)/1.5 var(--font-body);
   border-radius: var(--radius);
