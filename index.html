@@ -264,10 +264,10 @@
             <button type="button" hidden>Copy link</button>
             <span role="status"></span>
           </p>
-          <pre><code translate="no"><span>sha256sum -c</span> <span>--ignore-missing SHA256SUMS</span></code></pre>
+          <pre><code translate="no"><span>LC_ALL=C sha256sum -c</span> <span>--ignore-missing SHA256SUMS</span> <span>| grep -Fx</span> <span>'kui-v0.2.1-x86_64.iso: OK'</span></code></pre>
         </li>
         <li>
-          <p>Boot Compact in QEMU.</p>
+          <p>Boot Compact in QEMU only if the check prints <code translate="no">OK</code>.</p>
           <pre><code translate="no"><span>qemu-system-x86_64</span> <span>-m 512 -smp 2</span> <span>-cdrom</span> <span>kui-v0.2.1-x86_64.iso</span> <span>-boot order=d</span></code></pre>
           <p class="note">Rebooting clears <code translate="no">/home</code> in this setup.</p>
         </li>
