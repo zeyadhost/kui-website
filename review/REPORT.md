@@ -137,6 +137,6 @@ I calculated WCAG relative luminance from the sRGB values in [tokens.css](../tok
 
 ## Release and links
 
-- `make check` passed in the shared working tree, including 94 Rust tests and 15 Python tests. The public ISO matched its SHA-256 and printed [HELLO in QEMU](terminal-check.png).
-- [The original 21 distinct links and assets](links.txt) returned HTTP 200 with `curl -I -L`. The ISO and checksum each followed one redirect. I also checked the skip target, the two rendered GitHub heading IDs and the buildathon page title. Local paths were checked on port 8000. The quick tunnel returned HTTP 200 and matching bytes for the HTML and all 13 supporting files.
+- On 13 December 2026, the v0.2.1 ISO matched [SHA256SUMS](../SHA256SUMS) and printed [HELLO in QEMU](terminal-check.png). `make check` passed in the shared kui working tree.
+- [The link checks](links.txt) cover the ISO, the local checksum file and the release notes. The ISO followed one redirect to the GitHub attachment. The checksum file and release notes returned HTTP 200 directly.
 - The canonical and Open Graph URLs point to the [live site](https://kernelui.pages.dev/). Discord, Open Graph and Twitter use the same [1280 × 640 PNG](../assets/social-preview.png). The [180 × 180 touch icon](../apple-touch-icon.png) uses the [favicon path](../kui.svg) in light ink on desktop teal.

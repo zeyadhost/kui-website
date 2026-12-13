@@ -107,17 +107,17 @@
       </div>
       <p class="lead">An experimental Rust OS that turns prompts into windows.</p>
       <div class="release">
-        <a class="download" href="https://github.com/zeyadhost/kui/releases/download/v0.2.0/kui-v0.2.0-x86_64.iso">
+        <a class="download" href="https://github.com/zeyadhost/kui/releases/download/v0.2.1/kui-v0.2.1-x86_64.iso">
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
             <path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/>
           </svg>
           Download ISO
         </a>
-        <span class="details" translate="no"><span>v0.2.0</span><span>28.3&nbsp;MB</span><span>x86-64</span></span>
+        <span class="details" translate="no"><span>v0.2.1</span><span>28.3&nbsp;MB</span><span>x86-64</span></span>
       </div>
       <p class="note">Live prompts need a <a href="https://github.com/zeyadhost/kui#openui-and-the-host-bridge">host bridge and an <span translate="no">OpenUI&nbsp;Gateway</span> key</a>.</p>
 
-      <div class="gallery" role="group" aria-label="kui v0.2.0 in QEMU">
+      <div class="gallery" role="group" aria-label="kui desktop captures in QEMU">
         <div role="tablist" aria-label="Desktop captures" hidden>
           <button type="button" role="tab" id="tab-desktop" aria-controls="desktop">Desktop</button>
           <button type="button" role="tab" id="tab-start" aria-controls="start">Start menu</button>
@@ -259,12 +259,12 @@
       <h2 id="boot">Run kui in QEMU</h2>
       <ol role="list">
         <li>
-          <p>Save <a href="https://github.com/zeyadhost/kui/releases/download/v0.2.0/SHA256SUMS" translate="no">SHA256SUMS</a> beside the ISO, then check the download.</p>
-          <pre><code translate="no"><span>sha256sum -c</span> <span>--ignore-missing SHA256SUMS</span></code></pre>
+          <p>Save <a href="SHA256SUMS" download translate="no">SHA256SUMS</a> beside the ISO, then check the download.</p>
+          <pre><code translate="no"><span>sha256sum -c</span> <span>SHA256SUMS</span></code></pre>
         </li>
         <li>
           <p>Boot Compact in QEMU.</p>
-          <pre><code translate="no"><span>qemu-system-x86_64</span> <span>-m 512 -smp 2</span> <span>-cdrom</span> <span>kui-v0.2.0-x86_64.iso</span> <span>-boot order=d</span></code></pre>
+          <pre><code translate="no"><span>qemu-system-x86_64</span> <span>-m 512 -smp 2</span> <span>-cdrom</span> <span>kui-v0.2.1-x86_64.iso</span> <span>-boot order=d</span></code></pre>
           <p class="note">Rebooting clears <code translate="no">/home</code> in this setup.</p>
         </li>
         <li>
@@ -293,7 +293,7 @@
     </p>
     <nav aria-label="Project links">
       <a href="https://github.com/zeyadhost/kui">Source code</a>
-      <a href="https://github.com/zeyadhost/kui/releases/tag/v0.2.0">Release notes</a>
+      <a href="https://github.com/zeyadhost/kui/releases/tag/v0.2.1">Release notes</a>
       <a href="https://www.burnthechat.com/?project=f0910e2a-63fe-4180-8d26-2dbf78d54237">Buildathon entry</a>
       <a href="https://github.com/zeyadhost/kui#licenses">Licences</a>
     </nav>
