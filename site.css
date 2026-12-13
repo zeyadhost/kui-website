@@ -256,6 +256,21 @@ ol li::before {
   font-variant-numeric: tabular-nums;
 }
 ol li + li { margin-top: var(--space-xl); }
+.manifest { position: relative; }
+.manifest button {
+  min-height: 44px;
+  margin-inline-start: var(--space-xs);
+  margin-block: calc(-1 * var(--space-xs));
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.manifest button:is(:hover, :active) { color: var(--color-ink); }
+.manifest [role="status"]:not(:empty) {
+  top: auto;
+  bottom: calc(100% + var(--space-xs));
+}
 kbd {
   font: 560 var(--text-sm)/1 var(--font-body);
   background: var(--color-chrome);
