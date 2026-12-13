@@ -259,8 +259,12 @@
       <h2 id="boot">Run kui in QEMU</h2>
       <ol role="list">
         <li>
-          <p>Save <a href="SHA256SUMS" download translate="no">SHA256SUMS</a> beside the ISO, then check the download.</p>
-          <pre><code translate="no"><span>sha256sum -c</span> <span>SHA256SUMS</span></code></pre>
+          <p class="manifest">
+            Save <a href="https://github.com/zeyadhost/kui/releases/download/v0.2.1/SHA256SUMS" translate="no">SHA256SUMS</a> beside the ISO, then check the download.
+            <button type="button" hidden>Copy link</button>
+            <span role="status"></span>
+          </p>
+          <pre><code translate="no"><span>sha256sum -c</span> <span>--ignore-missing SHA256SUMS</span></code></pre>
         </li>
         <li>
           <p>Boot Compact in QEMU.</p>

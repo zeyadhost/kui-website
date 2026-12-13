@@ -72,12 +72,12 @@ The review used the bundled guidelines at `434b7f9`. The [browser log](browser-c
 | --- | --- |
 | `index.html:73–124` | Skip link comes first. Tab then reaches the theme button, GitHub, the download, the bridge link and the selected capture tab. |
 | `index.html:166–237` | Left and Right wrap the tab selection. Home and End select the endpoints. Focus follows selection. The URL restores the active panel on reload. |
-| `index.html:245–298` | Tab proceeds through the two visible full-size images, monitor source, checksum, three copy buttons and four footer links. All 17 stops were reached in order. |
+| `index.html:245–302` | Tab proceeds through the two visible full-size images, monitor source, checksum link, Copy link, three command buttons and four footer links. All 18 stops were reached in order. |
 | `base.css:19,73` | A visible 2 px focus outline appeared at every stop. No animation ran with reduced motion enabled. There is no scroll animation or autoplay. |
-| `site.css:22,56,85,221,283,332` | The theme button measured 44 × 44 px and the smallest tab measured 44 × 48 px. The copy buttons and viewer X measured 48 × 48 px. Inline text links are underlined. |
+| `site.css:22,56,85,221,260,298,347` | The theme button measured 44 × 44 px and the smallest tab measured 44 × 48 px. Copy link measured 66 × 44 px. The command buttons and viewer X measured 48 × 48 px. Inline text links are underlined. |
 | `index.html:62–70,133–162,251` | All images reserve their dimensions. The first desktop image has high fetch priority. The two WOFF2 subsets arrive together in the local stylesheet and start decoding in the head. No third-party requests occurred during page load. |
-| `copy.js:1–23` | All three clipboard results matched the commands byte for byte. Denying clipboard access selected the text and announced manual copying. With JavaScript off, all four figures and all three commands remain readable. |
-| `index.html:242,259,278` | Kept sentence case for the guide headings to match the project’s documentation and the Humanizer review. This is a deliberate exception to the guideline’s title-case preference. |
+| `copy.js:1–34` | Copy link copied the GitHub manifest URL. All three command buttons copied the displayed commands byte for byte. Denying clipboard access focused the download link or selected the command for manual copying. With JavaScript off, all four figures and all three commands remain readable. |
+| `index.html:242,259,282` | Kept sentence case for the guide headings to match the project’s documentation and the Humanizer review. This is a deliberate exception to the guideline’s title-case preference. |
 
 Cumulative layout shift measured **0** at every width, including a 500 ms delay on the font stylesheet at 390 and 1440. No horizontal overflow or undersized standalone target was detected. At both widths, axe-core 4.14.1 passed 42 checks on initial load. After interaction in each theme it passed 43 page checks and 18 in the viewer, with zero violations or incomplete results.
 
@@ -137,6 +137,6 @@ I calculated WCAG relative luminance from the sRGB values in [tokens.css](../tok
 
 ## Release and links
 
-- On 13 December 2026, the v0.2.1 ISO matched [SHA256SUMS](../SHA256SUMS) and printed [HELLO in QEMU](terminal-check.png). `make check` passed in the shared kui working tree.
-- [The link checks](links.txt) cover the ISO, the local checksum file and the release notes. The ISO followed one redirect to the GitHub attachment. The checksum file and release notes returned HTTP 200 directly.
+- On 13 December 2026, the v0.2.1 ISO matched [SHA256SUMS](https://github.com/zeyadhost/kui/releases/download/v0.2.1/SHA256SUMS) and printed [HELLO in QEMU](terminal-check.png). `make check` passed in the shared kui working tree.
+- [The ISO and checksum file](links.txt) each followed one redirect to a GitHub release attachment. Both returned HTTP 200. The release notes returned HTTP 200 directly.
 - The canonical and Open Graph URLs point to the [live site](https://kernelui.pages.dev/). Discord, Open Graph and Twitter use the same [1280 × 640 PNG](../assets/social-preview.png). The [180 × 180 touch icon](../apple-touch-icon.png) uses the [favicon path](../kui.svg) in light ink on desktop teal.
