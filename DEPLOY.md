@@ -19,3 +19,55 @@ If the domain changes, update the canonical link, `og:url`, `og:image`, `twitter
 Run `python3 scripts/check-social-preview.py` with Pillow and Chrome installed to check the sharing tags, raw Discord payload size and structure, touch icon and preview artwork. This local check is optional for deployment. Use the [Embed Debugger](https://discord.com/developers/embeds) to check Discord’s rendering.
 
 When the demo MP4 is ready, replace the status line in the footer with a player and captions. Until then the page makes no video request.
+
+## Pairing storage
+
+[The phone page](pair.html) is static at `/pair`. Pages serves the HTML and local scripts with the policy in `_headers`. Keep analytics, third-party JavaScript and request or response body logging off. Serve over HTTPS. The Python server above does not run Functions.
+
+`wrangler.toml` binds separate preview and production stores to the same two names. The Pages project is `kernelui` and its output directory is the repository root. Leave the build command empty.
+
+| Binding | Preview | Production |
+| --- | --- | --- |
+| Workers KV `KUI_PAIR` | `kernelui-pair-preview` | `kernelui-pair` |
+| D1 `KUI_PAIR_STATE` | `kernelui-pair-state-preview` | `kernelui-pair-state` |
+
+The stores and schema are provisioned. To recreate them in another account, create each namespace and database with Wrangler, replace the IDs in the configuration and initialize each database once.
+
+```sh
+npx wrangler d1 execute kernelui-pair-state-preview --remote --file=scripts/pair-schema.sql
+npx wrangler d1 execute kernelui-pair-state --remote --file=scripts/pair-schema.sql
+```
+
+[KV is eventually consistent](https://developers.cloudflare.com/kv/concepts/how-kv-works/). Each code points to an immutable KV version containing `{pub, blob, exp}`. The blob starts as `null`. A conditional D1 write selects one seal and a conditional delete releases the blob once. Cancellation deletes the active version even during a seal. A dropped fetch response cannot be replayed. Start a fresh pairing if delivery is uncertain.
+
+KV expiry backs up deletion. The minimum KV TTL is 60 seconds and the maximum used here is 600. The relay checks the earlier logical deadline on every operation. D1 stores the active version, code, expiry, seal state and a token digest. Publish and lookup prune expired session metadata. Lookup also prunes expired rate counters, which use hashes scoped to a single minute.
+
+## Pairing routes
+
+Only `/api/pair` and its descendants run Functions. All relay responses use `Cache-Control: no-store`. POST bodies are JSON, at most 8192 bytes. Use unpadded base64url for binary fields. Use the eight uppercase Crockford digits without the display dash for the code, including in cryptographic inputs. The relay also accepts the displayed form on input.
+
+| Method and path | Input | Success |
+| --- | --- | --- |
+| `POST /api/pair/publish` | `{code, pub, exp}` | 200 `{token}`, a random 32-byte token for the guest |
+| `GET /api/pair/lookup?code=XXXXXXXX` | Code only | 200 `{pub}` |
+| `POST /api/pair/seal` | `{code, eph, nonce, ct}` | 204 |
+| `POST /api/pair/fetch` | `{code, token}` | 204 while waiting, then 200 `{eph, nonce, ct}` once |
+| `POST /api/pair/cancel` | `{code, token}` | 204 |
+
+Use a fresh guest X25519 key pair each time. Both public keys are raw 32-byte values. The code encodes the first five bytes of SHA-256 of the raw guest public key, most significant bit first. `exp` is a future Unix timestamp in seconds, at most 600 seconds ahead. The phone verifies the code locally before accepting the key. A code identifies the recipient. Anyone who knows it can attempt the first seal.
+
+The phone derives 32 bytes using HKDF-SHA256 over the X25519 shared secret, with SHA-256 of the eight ASCII code bytes as salt and `kui-openui-key-v1` as the info string. AES-256-GCM uses a random 12-byte nonce and the same ASCII code as AAD. `ct` is the encrypted UTF-8 key (1–4096 plaintext bytes) followed by the 16-byte authentication tag.
+
+Malformed inputs, code mismatches and invalid deadlines return 400. Missing or expired records and wrong tokens return 404. Duplicate publish or seal returns 409 while the record exists. Lookup allows 30 requests per source IP and eight per code per UTC minute, then returns 429. Storage outages return 503.
+
+## Test phone pairing
+
+Use Node 22.12 or newer. From the repository root, create fresh local state for each run so the rate-limit tests do not affect the next run.
+
+```sh
+state=$(mktemp -d)
+npx wrangler d1 execute KUI_PAIR_STATE --local --persist-to "$state" --file=scripts/pair-schema.sql
+npx wrangler pages dev . --ip 127.0.0.1 --port 8788 --persist-to "$state" --log-level error
+```
+
+In another terminal, run `node scripts/check-pair.mjs`. It uses the fixed [RFC 7748](https://www.rfc-editor.org/rfc/rfc7748#section-6.1) keys, display code `6069-S5G3` and a synthetic message. The test checks exact ciphertext, independent guest decryption, expiry, rate limits and racing requests. Never paste a real key into a test or preview.

@@ -1,0 +1,20 @@
+@font-face {
+  font-family: Allo;
+  src: url("allo.woff2") format("woff2");
+  font-weight: 320 560;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("jetbrains-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Allo fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 102%;
+  ascent-override: 94.98%;
+  descent-override: 23.65%;
+  line-gap-override: 0%;
+}

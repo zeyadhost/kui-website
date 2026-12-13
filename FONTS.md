@@ -13,6 +13,8 @@ JetBrains Mono is the terminal face in [kui’s design guide](https://github.com
 
 The two SIL OFL subsets live in [type.css](fonts/type.css). FontTools trimmed [Allo 1.2.4](https://allo.joshpuckett.me/downloads/Allo-1.2.4.zip) to weights 320–560, fixed roundness at 30 and kept optical sizes 9–32 on auto. JetBrains Mono comes from `@fontsource-variable/jetbrains-mono` 5.3.1. The WOFF2 files weigh 67,524 and 5,220 bytes before base64 encoding. The browser gets both in one high-priority local stylesheet. Both licence files travel with the stylesheet. Keep the [Allo OFL](fonts/allo-OFL.txt) and [JetBrains Mono OFL](fonts/jetbrains-mono-OFL.txt) with any redistributed copies.
 
+The [pairing stylesheet](fonts/pair.css) loads the identical WOFF2 bytes from this origin as files, so its content security policy can exclude data URLs. The download page still uses the embedded subsets.
+
 ## Finalists at 1×
 
 Open [the original PNG](review/type-1x.png) at 100% for one device pixel per CSS pixel. Chromium rendered the same strings in each face.

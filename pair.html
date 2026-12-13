@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Check the code on your kui screen and send an encrypted OpenUI Gateway key from this phone.">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Pair with kui</title>
+  <link rel="icon" type="image/svg+xml" href="kui.svg">
+  <link rel="preload" href="fonts/allo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/pair.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="pair.css">
+  <script type="module" src="pair.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <a href="/" class="brand" aria-label="kui home" translate="no"><img src="kui.svg" width="40" height="40" alt="">kui</a>
+      <span id="step" aria-live="polite">1 of 2</span>
+    </header>
+    <h1 tabindex="-1">Pair with kui</h1>
+    <p id="intro">Enter the code on your kui screen to send your OpenUI Gateway key from this phone.</p>
+    <noscript><p>Turn on JavaScript so this phone can encrypt your key.</p></noscript>
+    <form id="check" method="post" autocomplete="off" hidden>
+      <label for="code">Pairing code</label>
+      <input id="code" type="text" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters"
+             autocorrect="off" spellcheck="false" enterkeyhint="go" required aria-describedby="caution">
+      <button class="primary" type="submit">Check code</button>
+      <p id="caution" class="note">Use a code from your own screen. If someone sends you a code, they could receive your key.</p>
+    </form>
+    <form id="send" method="post" autocomplete="off" hidden>
+      <div class="verified">
+        <code id="verified" translate="no"></code>
+        <button type="button" class="change">Change code</button>
+      </div>
+      <label for="key">OpenUI Gateway key</label>
+      <input id="key" type="password" autocomplete="off" autocorrect="off" autocapitalize="none"
+             spellcheck="false" enterkeyhint="send" required disabled aria-describedby="privacy">
+      <button class="primary" type="submit">Encrypt and send</button>
+      <p id="privacy" class="note">Your phone encrypts the key before sending it. The relay can see the code and the encrypted message.</p>
+    </form>
+    <p id="error" role="alert"></p>
+    <button type="button" id="again" class="change" hidden>Pair another device</button>
+  </main>
+</body>
+</html>
