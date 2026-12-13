@@ -1,6 +1,6 @@
 # What supports the page
 
-Checked on 12 December 2026 against [kui main at 27101fe](https://github.com/zeyadhost/kui/tree/27101feab5efdf88ab66c316008eb10a34997728). Source file references in the evidence column refer to that kui commit. The page describes the [v0.2.0 release](https://github.com/zeyadhost/kui/releases/tag/v0.2.0), tag commit `bbe4610d7b48b0c36ef234408066475ead4d9587`. All four images show that release. No claims rely on local work in progress or on the fixes under Unreleased.
+The download is [kui v0.2.1](https://github.com/zeyadhost/kui/releases/tag/v0.2.1), published on 13 December 2026 at commit `e62f82525f503d3599c1b3adb9ee118abde4505a`. The four desktop captures show [v0.2.0](https://github.com/zeyadhost/kui/releases/tag/v0.2.0). Source line references below refer to [kui at 27101fe](https://github.com/zeyadhost/kui/tree/27101feab5efdf88ab66c316008eb10a34997728), checked on 12 December 2026.
 
 ## Page copy
 
@@ -10,18 +10,18 @@ Line numbers in the first column refer to [index.html](index.html). The image ro
 | --- | --- | --- |
 | 7–8, 13–14, 21–22, 32, 77, 108 | kui is an experimental x86-64 Rust OS. It boots its own desktop and draws windows a model describes. | `README.md:8–10,25–29`, `kernel/src/main.rs:1–25,119–121,279–298`. The bridge streams model output in `bridge/bridge.py:358–430`. The kernel evaluates it in `kernel/src/os/desktop.rs:379–430`. |
 | 15–19, 23–24, 37–38 | The sharing image shows the pixel diamond and kui wordmark on teal. | [Preview](assets/social-preview.png), [source artwork](assets/kui-wordmark-dark.svg) and [render check](scripts/check-social-preview.py). |
-| 110–116 | The x86-64 ISO is v0.2.0 and 28.3 MB. | The release asset is 28,299,264 bytes, rounded in decimal MB. The published checksum matches the file tested below. `README.md:10–12` and `CHANGELOG.md:11–13` explain the increase, including the bundled glmark2 archive and SDK. |
+| 110–116 | The x86-64 ISO is v0.2.1 and 28.3 MB. | The [release asset](https://github.com/zeyadhost/kui/releases/download/v0.2.1/kui-v0.2.1-x86_64.iso) is 28,315,648 bytes, rounded to one decimal place in MB. Its SHA-256 matches the release notes and [SHA256SUMS](SHA256SUMS). |
 | 118 | Live prompts need a host bridge and an OpenUI Gateway key. | `README.md:23–29` and `bridge/bridge.py:358–395` distinguish live requests from built-in, keyless demos. The plain QEMU command starts no bridge. |
 | 120–136 | The Compact desktop shows System, the HELLO pipeline and a CPU-rendered horse in QEMU. | [Desktop](captures/desktop.png) shows the software rasterizer message. `scripts/pack-bin.py:16` maps horse to glmark2. See `userspace/glmark2.c:128–205` and `README.md:144–150`. |
 | 139–149 | Start opens in a single column with Run selected after boot. | [Start](captures/start.png), archive README and `DESIGN.md:63–67`. The release capture script recorded the desktop, then pressed the Super key. |
-| 152–162 | Graphical Files shows a new projects folder with distinct selection and focus. | [Files](captures/files-selection.png), release notes under What changed, `DESIGN.md:75–76` and `scripts/check-files.py:86–89`. Local release capture record `build/workbench/capture.py:48–50` runs `files -g` and creates projects. |
+| 152–162 | Graphical Files shows a new projects folder with distinct selection and focus. | [Files](captures/files-selection.png), v0.2.0 release notes under What changed, `DESIGN.md:75–76` and `scripts/check-files.py:86–89`. Local release capture record `build/workbench/capture.py:48–50` runs `files -g` and creates projects. |
 | 243 | kui implements its own kernel, shell and window manager for x86-64. | `kernel/src/main.rs:1–25,119–121`, `userspace/sh/main.rs:74–107`, `userspace/sh/launch.rs`, `kernel/src/task/sched/compositor.rs:68–114` and `scripts/compositor.c:26–75`. “From scratch” refers to these components. The ISO also includes third-party programs. |
 | 243 | It boots from USB and runs some static Linux binaries. | `README.md:229` and `scripts/check-boot.py:25–64` describe the BIOS and UEFI USB paths. `CHANGELOG.md:26–28`, `scripts/build-iso.sh:31–35,63` and `scripts/linux-text.c:1` document a static Linux filter. The pipeline below exercises it. |
 | 244 | The AI layer is thin. A model describes a window in OpenUI Lang. | `README.md:25–29`, `bridge/bridge.py:358–430` and `openui-core/src/parser.rs:587–596`. The host makes the model request and sends the program over COM1. |
 | 244 | The kernel reads live values and draws the controls into the framebuffer. | `kernel/src/os/state.rs:941–966` supplies the data. `kernel/src/os/desktop.rs:402–430` passes the framebuffer to `kernel/src/ui/renderer.rs:127–167,257,356,531`. |
 | 251–254 | The nine-line heap monitor kept updating after disconnect. The three peaks correspond to horse launches. | [Source](heap.oui.txt), [capture](captures/heap.png) and the experiment below. `kernel/src/os/state.rs:225–233,941–966` samples and exposes the heap history. |
-| 262–263 | Save the manifest beside the ISO and check it. | The release notes under Try the ISO give this GNU sha256sum command. It returned OK for the ISO. |
-| 266–267 | The QEMU command boots Compact. | The release notes give the exact command. `kernel/src/main.rs:81–87` selects Compact by default. See the [test boot](review/terminal-check.png). |
+| 262–263 | Save the manifest beside the ISO and check it. | The site hosts the checksum from the v0.2.1 release notes. Running `sha256sum -c SHA256SUMS` returned `kui-v0.2.1-x86_64.iso: OK`. |
+| 266–267 | The QEMU command boots Compact. | The [v0.2.1 test boot](review/terminal-check.png) used the listed QEMU parameters with headless display, networking disabled and a QMP monitor for input and inspection. |
 | 268 | Rebooting clears /home in this setup. | The command attaches only an optical image. `README.md:65` specifies RAM storage without a marked home volume. |
 | 271–272 | F3 opens Terminal. The pipeline prints HELLO. | `kernel/src/os/mod.rs:1230–1233`, `scripts/pack-bin.py:14–15`, `scripts/linux-text.c:101–112` and the [test output](review/terminal-check.png). |
 | 280 | QEMU can use the host GPU through a helper. There is no native GPU driver for rendering on bare metal. | `scripts/run.sh:132–137`, `scripts/check-gpu.py:82–107`, `README.md:142–162` and `CHANGELOG.md:19–20`. The Intel diagnostic code does not submit native rendering commands. |
@@ -35,7 +35,7 @@ With the [published phone code](pair-crypto.js), the [relay](functions/api/pair/
 
 ## Capture record
 
-The downloaded ISO passed the release manifest check. Its SHA-256 is `e2fa9b374c38f64c298f5504343850921e8c813272a87fb5d629bbe9ab07c988`. The separate [Terminal check](review/terminal-check.png) used the page’s QEMU parameters with headless display and a QMP monitor added for input and inspection.
+The four homepage images come from v0.2.0, tag commit `bbe4610d7b48b0c36ef234408066475ead4d9587`. The ISO for those captures matched the original release manifest with SHA-256 `e2fa9b374c38f64c298f5504343850921e8c813272a87fb5d629bbe9ab07c988`.
 
 **Start and Files** are byte-for-byte copies of `after/1x/start.png` and `after/1x/files-selection.png` in the [release archive](https://github.com/zeyadhost/kui/releases/download/v0.2.0/kui-v0.2.0-captures.zip). Its README identifies the guest and resolution. The ZIP matched SHA-256 `f80ce107d0a0f7631fdf1433d18d460bb245d9884fdc353328fcd29a5e0c080e`.
 

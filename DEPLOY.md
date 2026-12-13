@@ -1,6 +1,6 @@
 # Publish kui on Cloudflare Pages
 
-[The page](index.html) and its assets live at the repository root. No build step or API key is required to view the page. GitHub Releases hosts the ISO and checksum file.
+[The page](index.html) and its assets live at the repository root. No build step or API key is required to view the page. GitHub Releases hosts the ISO. The site serves [SHA256SUMS](SHA256SUMS) with the filename and digest from the release notes.
 
 For a local preview, run this command from the repository root and open [the page on port 8000](http://127.0.0.1:8000/).
 
