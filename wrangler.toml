@@ -1,0 +1,22 @@
+name = "kernelui"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-12"
+
+# Local development emulates these preview bindings. Only main uses production.
+[[kv_namespaces]]
+binding = "KUI_PAIR"
+id = "b733d413af8640f6b25e9e708ace499f"
+
+[[d1_databases]]
+binding = "KUI_PAIR_STATE"
+database_name = "kernelui-pair-state-preview"
+database_id = "bb58574e-1cf3-4278-b922-040f6e17724d"
+
+[[env.production.kv_namespaces]]
+binding = "KUI_PAIR"
+id = "5126aae4cfab4587aa4be17463264345"
+
+[[env.production.d1_databases]]
+binding = "KUI_PAIR_STATE"
+database_name = "kernelui-pair-state"
+database_id = "a25daf66-b245-42d9-9355-31c11e5f2e3b"

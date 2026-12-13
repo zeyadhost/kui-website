@@ -29,6 +29,10 @@ Line numbers in the first column refer to [index.html](index.html). The image ro
 | 282 | The shell special-cases ls /home. Adding -l runs /bin/ls. | `userspace/sh/main.rs:86–107,142–145` sends a plain directory request to the desktop. The option takes the executable path, as documented in `README.md:37`. |
 | 44–45, 288–298 | Demo video status, project links and licences. | The project brief reserves the video slot. Neither the release asset list nor the main tree supplied an MP4. The entry page identifies the project as “kui · Burn The Chat”. `README.md:243–249` covers licensing. See [HEAD results](review/links.txt). |
 
+## Phone pairing
+
+With the [published phone code](pair-crypto.js), the [relay](functions/api/pair/%5B%5Baction%5D%5D.js) sees the code, IP address, public keys, expiry, token, nonce and ciphertext, but it receives neither the plaintext Gateway key nor either X25519 private key. This assumes the phone loads the intended page and the code comes from the user’s own kui screen.
+
 ## Capture record
 
 The downloaded ISO passed the release manifest check. Its SHA-256 is `e2fa9b374c38f64c298f5504343850921e8c813272a87fb5d629bbe9ab07c988`. The separate [Terminal check](review/terminal-check.png) used the page’s QEMU parameters with headless display and a QMP monitor added for input and inspection.
