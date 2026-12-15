@@ -71,3 +71,22 @@ npx wrangler pages dev . --ip 127.0.0.1 --port 8788 --persist-to "$state" --log-
 ```
 
 In another terminal, run `node scripts/check-pair.mjs`. It uses the fixed [RFC 7748](https://www.rfc-editor.org/rfc/rfc7748#section-6.1) keys, display code `6069-S5G3` and a synthetic message. The test checks exact ciphertext, independent guest decryption, expiry, rate limits and racing requests. Never paste a real key into a test or preview.
+
+## Private lab logs
+
+Set `KUI_LOG_TOKEN` as an encrypted Pages secret on the intended environment and redeploy. Use a different random value for each environment, 32–64 characters from `A-Z a-z 0-9 _ -`. Keep it in a password manager. Use the same value at the hidden lab prompt. The secret allows both reading and posting. The function returns 503 if the binding or secret is missing. Never put a token in the URL or enable request header or body logging.
+
+Both methods use `Authorization: Bearer <token>` on `https://kernelui.pages.dev/api/lab-logs`.
+
+- POST takes `Content-Type: text/plain`, a 40-character lowercase Git SHA in `X-Kui-Build` and up to 61,440 bytes of redacted printable ASCII with LF newlines. A 201 response contains `{timestamp, build}`. The timestamp is server UTC in ISO 8601 format.
+- GET takes an optional `?limit=N` from 1 through 20, default 1. It returns a newest-first JSON array of `{timestamp, build, log}`. Empty storage returns `[]`. Entries written during the same millisecond have no guaranteed relative order.
+
+The function uses the existing environment-specific `KUI_PAIR` KV binding with a separate `lab:boot:v1:` prefix and a 24-hour TTL. Reads can lag behind writes across locations. Logs may include a private DHCP address and hardware details. The client removes Wi-Fi identifiers and secrets before transmission. The server rejects obvious leaks and malformed requests with 400, oversized bodies with 413 and unsupported content types with 415. Invalid authentication returns 401.
+
+To read the most recent entry from Bash, supply the token at the hidden prompt. The header goes to curl over stdin.
+
+```bash
+( set +x; read -rs -p 'Lab token ' token; printf 'Authorization: Bearer %s\n' "$token" | curl -fsS -H @- 'https://kernelui.pages.dev/api/lab-logs?limit=1' )
+```
+
+Run `node --experimental-default-type=module scripts/check-lab-logs.mjs` with Node 22 to exercise the Function with in-memory KV and a fresh test token.

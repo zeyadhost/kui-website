@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/api/pair", "/api/pair/*"],
+  "include": ["/api/pair", "/api/pair/*", "/api/lab-logs"],
   "exclude": []
 }
