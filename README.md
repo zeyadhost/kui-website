@@ -21,3 +21,5 @@ npx wrangler pages deploy . --project-name kernelui --branch main
 The [kui assets directory](https://github.com/zeyadhost/kui/tree/main/assets) is the canonical source for both `kui-wordmark-*.svg` banners and their 2× PNGs. Update them in kui first, then copy all four files unchanged into [assets/](assets/). The header uses the same diamond path in [kui.svg](kui.svg) and live Allo lettering.
 
 [Deployment notes](DEPLOY.md) · [Fonts and licences](FONTS.md) · [Claim audit](CLAIMS.md) · [Page checks](review/REPORT.md)
+
+See [private lab logs](DEPLOY.md#private-lab-logs) for the authenticated upload and JSON feed.
