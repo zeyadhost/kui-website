@@ -1,6 +1,6 @@
 root = Window("Heap monitor", 468, 280, [stats, plot, bar])
-mem = Query("sys.mem", {}, {})
-clock = Query("sys.info", {}, {})
+mem = Query("sys.mem", {}, {history: [], used_kb: 0, total_kb: 1}, 0.25)
+clock = Query("sys.info", {}, {}, 1)
 stats = Row([heap, free, uptime])
 heap = Stat("Heap used", mem.used_kb + " KiB")
 free = Stat("Free", mem.free_kb + " KiB")

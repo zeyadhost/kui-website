@@ -107,15 +107,15 @@
       </div>
       <p class="lead">An experimental Rust OS that turns prompts into windows.</p>
       <div class="release">
-        <a class="download" href="https://github.com/zeyadhost/kui/releases/download/v0.2.1/kui-v0.2.1-x86_64.iso">
+        <a class="download" href="https://github.com/zeyadhost/kui/releases/download/v0.3.0/kui-v0.3.0-x86_64.iso">
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
             <path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/>
           </svg>
           Download ISO
         </a>
-        <span class="details" translate="no"><span>v0.2.1</span><span>28.3&nbsp;MB</span><span>x86-64</span></span>
+        <span class="details" translate="no"><span>v0.3.0</span><span>29.7&nbsp;MB</span><span>x86-64</span></span>
       </div>
-      <p class="note">Live prompts need a <a href="https://github.com/zeyadhost/kui#openui-and-the-host-bridge">host bridge and an <span translate="no">OpenUI&nbsp;Gateway</span> key</a>.</p>
+      <p class="note"><span translate="no">OpenUI Gateway</span> needs internet access. Choose <span translate="no">Start → Gateway setup</span>, then <a href="/pair">pair your key by phone</a>.</p>
 
       <div class="gallery" role="group" aria-label="kui desktop captures in QEMU">
         <div role="tablist" aria-label="Desktop captures" hidden>
@@ -133,7 +133,7 @@
               <img src="captures/desktop.png" width="1280" height="720" fetchpriority="high"
                 alt="The teal Compact desktop with System, a terminal showing HELLO and a white horse rearing in a 3D window.">
             </a>
-            <figcaption>The CPU draws this horse in QEMU.</figcaption>
+            <figcaption>The CPU draws this horse in QEMU. Host GPU acceleration is optional.</figcaption>
           </figure>
         </div>
         <div class="capture" id="start">
@@ -144,7 +144,7 @@
                 <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
               </span>
               <img src="captures/start.png" width="1280" height="720" loading="lazy"
-                alt="Start opens in one column above the taskbar, with Run selected and the System window behind it.">
+                alt="The Start menu with Run selected and Gateway setup near the bottom, above About kui.">
             </a>
             <figcaption>The Start menu on a fresh boot of Compact in QEMU.</figcaption>
           </figure>
@@ -240,8 +240,8 @@
 
     <section class="prose" aria-labelledby="openui">
       <h2 id="openui">How kui draws a window</h2>
-      <p><span translate="no">kui</span> has its own kernel, shell and window manager, built from scratch for x86-64. It boots from USB and runs some static Linux binaries.</p>
-      <p>The AI layer is thin. A model describes a window in <span translate="no">OpenUI Lang</span>. The kernel reads live values and draws controls straight into the framebuffer.</p>
+      <p><span translate="no">kui</span>’s x86-64 kernel, shell and window manager are built from scratch. It boots from USB and runs some static Linux binaries.</p>
+      <p>After pairing, use Run or <code translate="no">gateway ask</code> in Terminal. The AI layer is thin. A model writes <span translate="no">OpenUI Lang</span>. The kernel draws controls with live data straight into the framebuffer.</p>
       <figure class="example">
         <a href="captures/heap.png" aria-label="Open the OpenUI example at full size">
           <span class="expand" aria-hidden="true">
@@ -260,30 +260,31 @@
       <ol role="list">
         <li>
           <p class="manifest">
-            Save <a href="https://github.com/zeyadhost/kui/releases/download/v0.2.1/SHA256SUMS" translate="no">SHA256SUMS</a> beside the ISO, then check the download.
+            Save <a href="https://github.com/zeyadhost/kui/releases/download/v0.3.0/SHA256SUMS" translate="no">SHA256SUMS</a> beside the ISO, then check the download.
             <button type="button" hidden>Copy link</button>
             <span role="status"></span>
           </p>
-          <pre><code translate="no"><span>LC_ALL=C sha256sum -c</span> <span>--ignore-missing SHA256SUMS</span> <span>| grep -Fx</span> <span>'kui-v0.2.1-x86_64.iso: OK'</span></code></pre>
+          <pre><code translate="no"><span>LC_ALL=C sha256sum -c</span> <span>--ignore-missing SHA256SUMS</span> <span>| grep -Fx</span> <span>'kui-v0.3.0-x86_64.iso: OK'</span></code></pre>
         </li>
         <li>
-          <p>Boot Compact in QEMU only if the check prints <code translate="no">OK</code>.</p>
-          <pre><code translate="no"><span>qemu-system-x86_64</span> <span>-m 512 -smp 2</span> <span>-cdrom</span> <span>kui-v0.2.1-x86_64.iso</span> <span>-boot order=d</span></code></pre>
-          <p class="note">Rebooting clears <code translate="no">/home</code> in this setup.</p>
+          <p>If you see <code translate="no">OK</code>, boot Compact.</p>
+          <pre><code translate="no"><span>qemu-system-x86_64</span> <span>-cpu max</span> <span>-m 512 -smp 2</span> <span>-cdrom</span> <span>kui-v0.3.0-x86_64.iso</span> <span>-boot order=d</span></code></pre>
+          <p class="note">Rebooting clears <code translate="no">/home</code> and paired keys.</p>
         </li>
         <li>
-          <p>In kui, press <kbd translate="no">F3</kbd> for Terminal. This prints <code translate="no">HELLO</code>.</p>
+          <p>In kui’s Terminal (<kbd translate="no">F3</kbd>), this prints <code translate="no">HELLO</code>.</p>
           <pre><code translate="no">echo hello | uppercase</code></pre>
+          <p class="note">Paid <code translate="no">monid</code> calls require a separate key.</p>
         </li>
       </ol>
     </section>
 
     <section class="limits" aria-labelledby="limits">
-      <h2 id="limits">Graphics and shell limits</h2>
+      <h2 id="limits">Limits</h2>
       <ul role="list">
-        <li>QEMU’s optional helper uses the host GPU. There’s no bare-metal GPU driver.</li>
-        <li>One Intel GPU probe on a laptop reported “GGTT occupied”. No log was saved.</li>
-        <li>The shell special-cases <code translate="no">ls /home</code>. Adding <code translate="no">-l</code> runs <code translate="no">/bin/ls</code>.</li>
+        <li>Bare metal uses CPU rendering. A Latitude 5450’s Intel GPU probe reported “GGTT busy”.</li>
+        <li>Intel 8260 Wi-Fi needs a separate experimental build. Gateway replies remain unverified on the Latitude.</li>
+        <li>The shell handles <code translate="no">ls /home</code>. <code translate="no">ls -l</code> runs <code translate="no">/bin/ls</code>.</li>
       </ul>
     </section>
   </main>
@@ -297,7 +298,7 @@
     </p>
     <nav aria-label="Project links">
       <a href="https://github.com/zeyadhost/kui">Source code</a>
-      <a href="https://github.com/zeyadhost/kui/releases/tag/v0.2.1">Release notes</a>
+      <a href="https://github.com/zeyadhost/kui/releases/tag/v0.3.0">Release notes</a>
       <a href="https://www.burnthechat.com/?project=f0910e2a-63fe-4180-8d26-2dbf78d54237">Buildathon entry</a>
       <a href="https://github.com/zeyadhost/kui#licenses">Licences</a>
     </nav>

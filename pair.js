@@ -4,7 +4,8 @@ import { maxKeyBytes, parseCode, utf8 } from './pair-protocol.js';
 const find = selector => document.querySelector(selector);
 const check = find('#check');
 const send = find('#send');
-const input = find('#code');
+const codeGroup = find('#code');
+const boxes = [...codeGroup.querySelectorAll('input')];
 const key = find('#key');
 const title = find('h1');
 const intro = find('#intro');
@@ -16,13 +17,81 @@ const verified = find('#verified');
 let guest;
 let active;
 
+function fillCode(index, text) {
+  const characters = text.replace(/[\s-]/g, '').slice(0, boxes.length);
+  if (!characters) {
+    // Auto-advance already crossed the dash if four characters were just typed.
+    if (text.includes('-') && index < 4) boxes[4].focus();
+    return;
+  }
+  error.textContent = '';
+  codeGroup.removeAttribute('aria-invalid');
+  // A complete paste replaces the code even when a middle box has focus.
+  if (characters.length === boxes.length) index = 0;
+  else if (index === boxes.length - 1 && boxes[index].selectionStart === 1) return;
+  for (const character of characters) {
+    if (index === boxes.length) break;
+    boxes[index++].value = /[a-z]/.test(character) ? character.toUpperCase() : character;
+  }
+  if (index < boxes.length) boxes[index].focus();
+  else {
+    const last = boxes.at(-1);
+    last.focus();
+    last.setSelectionRange(last.value.length, last.value.length);
+  }
+}
+
+boxes.forEach((box, index) => {
+  box.addEventListener('focus', () => box.select());
+  box.addEventListener('click', () => box.select());
+  box.addEventListener('keydown', event => {
+    if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+    const targets = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: boxes.length - 1 };
+    if (Object.hasOwn(targets, event.key)) {
+      event.preventDefault();
+      boxes[targets[event.key]]?.focus();
+    } else if (event.key === 'Backspace' && !box.value && index > 0) {
+      event.preventDefault();
+      boxes[index - 1].focus();
+    }
+  });
+  box.addEventListener('paste', event => {
+    event.preventDefault();
+    fillCode(index, event.clipboardData.getData('text/plain'));
+  });
+  box.addEventListener('beforeinput', event => {
+    // Virtual keyboards can send edits without a keydown. Handle multi-character
+    // inserts here before maxlength truncates them to the first character.
+    if (!event.cancelable || event.isComposing) return;
+    if (event.inputType === 'deleteContentBackward' && !box.value && index > 0) {
+      event.preventDefault();
+      boxes[index - 1].focus();
+    } else if (event.data && (event.data.length > 1 || /[\s-]/.test(event.data))) {
+      event.preventDefault();
+      fillCode(index, event.data);
+    }
+  });
+  function commitInput() {
+    if (!box.value) return;
+    const text = box.value;
+    box.value = '';
+    fillCode(index, text);
+  }
+  box.addEventListener('compositionend', commitInput);
+  box.addEventListener('input', event => {
+    if (!event.isComposing) commitInput();
+  });
+});
+
 function clear() {
   active?.abort();
   active = null;
   guest = null;
-  input.value = key.value = verified.textContent = error.textContent = '';
+  check.reset();
+  codeGroup.removeAttribute('aria-invalid');
+  key.value = verified.textContent = error.textContent = '';
   key.disabled = true;
-  input.disabled = change.disabled = false;
+  codeGroup.disabled = change.disabled = false;
   for (const button of document.querySelectorAll('.primary')) button.disabled = false;
   check.querySelector('.primary').textContent = 'Check code';
   send.querySelector('.primary').textContent = 'Encrypt and send';
@@ -35,7 +104,7 @@ function start(focus = true) {
   intro.textContent = first;
   check.hidden = false;
   send.hidden = again.hidden = true;
-  if (focus) input.focus();
+  if (focus) boxes[0].focus();
 }
 
 function complete() {
@@ -70,13 +139,14 @@ function request(path, task, body) {
 check.addEventListener('submit', async event => {
   event.preventDefault();
   if (active) return;
-  const code = parseCode(input.value.trim().toUpperCase());
+  const code = parseCode(boxes.map(box => box.value).join(''));
   if (!code) {
+    codeGroup.setAttribute('aria-invalid', 'true');
     error.textContent = 'Enter all eight characters, with or without the dash.';
-    input.focus();
+    (boxes.find(box => !box.value) ?? boxes[0]).focus();
     return;
   }
-  input.disabled = true;
+  codeGroup.disabled = true;
   const task = begin(check, 'Checking code…');
   let message = 'Couldn’t reach the relay. Check your connection and try again.';
   try {

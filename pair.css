@@ -1,5 +1,5 @@
 /* Hallmark · shape: Task · genre: modern-minimal · theme: custom · job: pair · idea: "Check the code on the guest before asking for the key." · brand: kui · type: Allo and JetBrains Mono · accent: primary action */
-/* Hallmark · pre-emit critique: keep the code in one field, make its check explicit and put the recipient warning beside the action. */
+/* Hallmark · pre-emit critique: match the two groups on the guest screen and keep the recipient warning beside the action. */
 .container {
   max-width: 27rem;
   padding-block: clamp(var(--space-lg), 6svh, var(--space-2xl)) var(--space-xl);
@@ -31,7 +31,7 @@ h1 {
 }
 p { line-height: 1.5; }
 form, #again, noscript p { margin-top: var(--space-lg); }
-label { display: block; font-size: var(--text-sm); font-weight: 560; }
+label, legend { display: block; padding: 0; font-size: var(--text-sm); font-weight: 560; }
 input, .primary {
   display: block;
   width: 100%;
@@ -47,11 +47,24 @@ input {
   padding: var(--space-xs) var(--space-md);
 }
 input:focus-visible { outline-offset: 2px; }
-input::placeholder { color: var(--color-muted); opacity: 1; }
-#code {
-  font-size: 1.5rem;
-  text-transform: uppercase;
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.characters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto repeat(4, minmax(0, 1fr));
+  gap: var(--space-2xs);
+  align-items: center;
+  margin-top: var(--space-xs);
+  color: var(--color-muted);
+  font: 400 1.25rem/1 var(--font-outlier);
 }
+.characters input {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-size: clamp(1.25rem, 6vw, 1.5rem);
+}
+.characters input:focus-visible { outline-offset: 0; border-color: var(--color-focus); }
 .primary {
   margin-top: var(--space-md);
   background: var(--color-accent);
