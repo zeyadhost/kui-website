@@ -1,6 +1,18 @@
 # kui website review
 
-12 December 2026 · [Open the site](../index.html) · [Deployment notes](../DEPLOY.md) · [Font comparison](../FONTS.md) · [Claim audit](../CLAIMS.md)
+17 December 2026 · [Open the site](../index.html) · [Deployment notes](../DEPLOY.md) · [Font comparison](../FONTS.md) · [Claim audit](../CLAIMS.md)
+
+## Phone pairing
+
+[Eight boxes at 390 px](pair-390.png) · [Verified test code](pair-verified-390.png)
+
+Typing `52556236` gave `5255-6236`. The dash stays between the two groups, and input stops after eight characters. Chromium 158 checked 320, 360, 390, 430, 768 and 1440 px. The boxes stayed on one line, 52 px high and 29.5–48.5 px wide. Each has a position label within the Pairing code fieldset. Firefox 161 also passed typing, correction and a simulated paste at 390 and 1440 px.
+
+- Keyboard tests covered advance, Backspace on an empty box, arrows, Home, End and correction. Clipboard tests covered lowercase, whitespace, dashes, partial paste, full replacement from a middle box and extra characters. Empty, short and invalid codes showed the existing error without a lookup.
+- With local Wrangler and the [fixed test guest](../scripts/check-pair.mjs), step two showed `6069-S5G3` and focused the password field. Change code cleared the form. The test guest fetched the encrypted synthetic message once and decrypted it. The phone cleared both fields. axe-core passed 40 checks on each step with no violations or incomplete results.
+- The pairing and lab log suites passed. The relay test included expiry, rate limits, mismatched codes, wrong tokens, concurrent operations and cancellation. No real key, Gateway request or physical Wi-Fi connection was used.
+
+The 12 December theme and motion measurements below remain the baseline. The full-page screenshots and the release checks use v0.3.0.
 
 ## Dark default and theme button
 
@@ -11,7 +23,7 @@
 
 The site starts dark, regardless of the system preference. The pixel icon before GitHub shows the other theme. The button’s accessible name stays “Dark mode” and its pressed state tracks whether dark mode is on. Tab reaches it immediately after the skip link. A 2 px ring follows keyboard focus. The target measured 44 × 44 CSS px, centred on the GitHub icon at both widths.
 
-- In Firefox 161.0.1, I forced the system preference with `layout.css.prefers-color-scheme.content-override`. The dark screenshots show a first visit with the browser set to light (`1`). The light screenshots show a saved choice after a reload with the browser set to dark (`0`). Both local fonts loaded. The full pages measure 1440 × 3078 and 390 × 2723 pixels.
+- In Firefox 161.0.1, I forced the system preference with `layout.css.prefers-color-scheme.content-override`. The dark screenshots show a first visit with the browser set to light (`1`). The light screenshots show a saved choice after a reload with the browser set to dark (`0`). Both local fonts loaded. The full pages measure 1440 × 3231 and 390 × 2925 pixels.
 - Click, Enter, Space and simulated touch all switched themes. The choice survived a reload in either direction. Changing the system setting had no effect. When storage was blocked or full, the button still worked for the current visit. With JavaScript off, the button stays hidden and the page stays dark.
 - The head script reads `kui-theme` from localStorage before the stylesheets. I disabled Chromium’s cache, delayed all four stylesheets by 450 ms and tested fresh contexts at each width with no saved value, saved dark and saved light. Each ran with the opposite system preference. All six loads had the intended theme before first paint. The first ten rendered frames of each load had the correct background and pressed state.
 
@@ -41,9 +53,9 @@ The document, Open Graph and Twitter titles each read `kui`. The browser theme c
 
 ## What readers see
 
-The download comes first, with the live prompt requirement directly below it. The first capture shows the command readers will run in step three. The next example pairs the actual nine-line program with the heap trace it drew after the sender disconnected.
+The download comes first, with the network requirement and phone pairing link directly below it. The first capture shows the command readers will run in step three. The next example pairs the actual nine-line program with the heap trace it drew after the sender disconnected.
 
-The single 48 rem column uses the Compact palette from the [kui source tree](https://github.com/zeyadhost/kui/tree/27101feab5efdf88ab66c316008eb10a34997728), in `DESIGN.md:4–25` and `kernel/src/gfx/controls.rs:68–85`. The page is lighter than the code surface in light mode and darker in dark mode. Only the ISO action uses the accent. The mark follows the 32 px KuiLogo mask in `assets/icons/carbon/fitted.txt:415–447`. The GitHub link uses the [Simple Icons mark](https://cdn.simpleicons.org/github/172F33) stored locally. The project licence, both font licences and Carbon notices ship with the site.
+The single 48 rem column uses the Compact palette from the [kui source tree](https://github.com/zeyadhost/kui/tree/0458a84d7607339b0a8a29289797608f362244d7), in `DESIGN.md:4–25` and `kernel/src/gfx/controls.rs:68–85`. The page is lighter than the code surface in light mode and darker in dark mode. Only the ISO action uses the accent. The mark follows the 32 px KuiLogo mask in `assets/icons/carbon/fitted.txt:415–447`. The GitHub link uses the [Simple Icons mark](https://cdn.simpleicons.org/github/172F33) stored locally. The project licence, both font licences and Carbon notices ship with the site.
 
 The one open media slot is the demo. A 1280 × 720 MP4 showing a prompt, the incoming OpenUI Lang and the resulting window updating would match the four native frames. There is no placeholder player or dead link.
 
@@ -51,35 +63,40 @@ The one open media slot is the demo. A 1280 × 720 MP4 showing a prompt, the inc
 
 The custom Long Document layout puts the release above the framebuffer. Its five parts are the release and desktop, the OpenUI example, the numbered boot instructions, the limits and the footer. Two fresh-context reviews each requested three fixes. The first shortened the lead, kept the horse visible on shorter screens and made full-size viewing discoverable on phones. The second added the same full-size cue to Heap, placed F3 explicitly inside kui and named the graphics and shell limits. All six were resolved. No waivers.
 
-The final [sloplint output](sloplint.txt) follows. The render pass ran on a byte-for-byte copy of the site so the temporary diagnostics stayed outside the live preview.
+The [sloplint output](sloplint.txt) covers the homepage and the [pairing page](../pair.html). Hallmark rendered the homepage from a copy of the site and the phone form over local Wrangler so its module scripts and fonts could load.
 
 ```text
+Homepage
 render tier: 5 screenshots in .hallmark/shots (1280x800, 1440x900, 1920x1080 folds; 1440 and 375 full pages)
 sloplint: clean. 0 FAIL, 0 REFLEX, 0 WARN across 5 file(s).
+
+Pairing page served by local Wrangler
+render tier: 5 screenshots in .hallmark/shots (1280x800, 1440x900, 1920x1080 folds; 1440 and 375 full pages)
+sloplint: clean. 0 FAIL, 0 REFLEX, 0 WARN across 4 file(s) and 1 URL(s).
 ```
 
 ## Copy and claims
 
-I reviewed every sentence with Humanizer 4.0.0’s 26 patterns, including the captions, caveats and status messages. The copy gives the command and its output, names the host dependency and gives a concrete example of the shell’s special handling. It makes no speed or hardware compatibility promises.
+I reviewed every sentence with Humanizer 4.0.0’s 26 patterns, including the captions, caveats and status messages. The copy gives the command and its output, explains when a network connection is needed and gives a concrete example of the shell’s special handling. It makes no speed or hardware compatibility promises.
 
 The [audit](../CLAIMS.md) maps each claim to the code, release or recorded observation. The owner’s brief supplies two details that source code cannot establish independently, the lack of a saved laptop log and the planned video. The heap test used hand-written OpenUI Lang. No live Gateway request was needed.
 
 ## Web Design Guidelines 1.1.0
 
-The review used the bundled guidelines at `434b7f9`. The [browser log](browser-checks.txt) records focus order, target sizes, cold loads and theme checks. Chromium 160.0.8195.19 ran at 15 widths from 320 through 1920 CSS px. These are browser checks on a desktop host. They do not cover a physical phone or a screen reader.
+The original review used the bundled guidelines at `434b7f9`. The [v0.3.0 browser log](browser-checks.txt) records release links, keyboard order, copy controls, theme changes, phone input and the local pairing flow. The [original browser log](https://github.com/zeyadhost/kui-website/blob/726604a2e8f9081b68463c9ff4f2dd91a8c1ef94/review/browser-checks.txt) covers the cold-load, motion and target measurements. These desktop browser checks do not cover a physical phone or screen reader.
 
 | Location | Review result |
 | --- | --- |
-| `index.html:73–124` | Skip link comes first. Tab then reaches the theme button, GitHub, the download, the bridge link and the selected capture tab. |
+| `index.html:73–124` | Skip link comes first. Tab then reaches the theme button, GitHub, the download, the phone pairing link and the selected capture tab. |
 | `index.html:166–237` | Left and Right wrap the tab selection. Home and End select the endpoints. Focus follows selection. The URL restores the active panel on reload. |
-| `index.html:245–302` | Tab proceeds through the two visible full-size images, monitor source, checksum link, Copy link, three command buttons and four footer links. All 18 stops were reached in order. |
+| `index.html:245–303` | Tab proceeds through the two visible full-size images, monitor source, checksum link, Copy link, three command buttons and four footer links. All 18 stops were reached in order. |
 | `base.css:19,73` | A visible 2 px focus outline appeared at every stop. No animation ran with reduced motion enabled. There is no scroll animation or autoplay. |
 | `site.css:22,56,85,221,260,298,347` | The theme button measured 44 × 44 px and the smallest tab measured 44 × 48 px. Copy link measured 66 × 44 px. The command buttons and viewer X measured 48 × 48 px. Inline text links are underlined. |
 | `index.html:62–70,133–162,251` | All images reserve their dimensions. The first desktop image has high fetch priority. The two WOFF2 subsets arrive together in the local stylesheet and start decoding in the head. No third-party requests occurred during page load. |
 | `copy.js:1–34` | Copy link copied the GitHub manifest URL. All three command buttons copied the displayed commands byte for byte. Denying clipboard access focused the download link or selected the command for manual copying. With JavaScript off, all four figures and all three commands remain readable. |
-| `index.html:242,259,282` | Kept sentence case for the guide headings to match the project’s documentation and the Humanizer review. This is a deliberate exception to the guideline’s title-case preference. |
+| `index.html:242,259,283` | Kept sentence case for the guide headings to match the project’s documentation and the Humanizer review. This is a deliberate exception to the guideline’s title-case preference. |
 
-Cumulative layout shift measured **0** at every width, including a 500 ms delay on the font stylesheet at 390 and 1440. No horizontal overflow or undersized standalone target was detected. At both widths, axe-core 4.14.1 passed 42 checks on initial load. After interaction in each theme it passed 43 page checks and 18 in the viewer, with zero violations or incomplete results.
+In the original design review, cumulative layout shift measured **0** at every width, including a 500 ms delay on the font stylesheet at 390 and 1440. No horizontal overflow or undersized standalone target was detected. At both widths, axe-core 4.14.1 passed 42 checks on initial load. After interaction in each theme it passed 43 page checks and 18 in the viewer, with zero violations or incomplete results.
 
 ## Contrast
 
@@ -120,7 +137,8 @@ I calculated WCAG relative luminance from the sRGB values in [tokens.css](../tok
 | F3 key, pressed theme icon, hovered or pressed copy button and X | #CADBD9 | #263E41 | 7.93:1 |
 | Selected text | #CADBD9 | #295954 | 5.52:1 |
 | Captions, details, notes, inactive tabs, step numbers, footer and scrollbar | #9FB9B8 | #0F1C1E | 8.39:1 |
-| Copy icon | #9FB9B8 | #192B2E | 7.09:1 |
+| Pairing characters | #F1FAF8 | #192B2E | 13.86:1 |
+| Copy icon and pairing borders | #9FB9B8 | #192B2E | 7.09:1 |
 | Download label and icon | #092B2B | #75DBCC | 9.17:1 |
 | Download on hover | #092B2B | #9AE9DD | 10.83:1 |
 | Download while pressed | #092B2B | #58BFAF | 6.81:1 |
@@ -137,6 +155,8 @@ I calculated WCAG relative luminance from the sRGB values in [tokens.css](../tok
 
 ## Release and links
 
-- On 13 December 2026, the v0.2.1 ISO matched [SHA256SUMS](https://github.com/zeyadhost/kui/releases/download/v0.2.1/SHA256SUMS) and printed [HELLO in QEMU](terminal-check.png). `make check` passed in the shared kui working tree.
+- On 17 December 2026, all four [v0.3.0 downloads](https://github.com/zeyadhost/kui/releases/tag/v0.3.0) matched the [recorded sizes and SHA-256 digests](../CLAIMS.md#release-and-capture-record). The exact copied command passed 12 cases. It accepted the ISO with either, both or neither capture asset present. It rejected missing, renamed and corrupt ISOs, a missing manifest and a manifest without the ISO entry.
+- The published ISO booted Compact with 512 MiB and two CPUs on QEMU 11.1.4. The [Terminal capture](terminal-check.png) shows the guide’s HELLO result. The guide uses `-cpu max` to expose RDRAND for Gateway pairing. The boot check ran offline with no writable disk. `make check` passed on tag `0458a84`.
+- Headless Chrome 159 checked the version, size, links, commands, image loading and overflow at 15 widths from 320 to 1920 px. At 390 and 1440 px, all 18 focus stops, tab selection, viewer dismissal, theme switching and both clipboard paths passed. axe-core 4.14.1 passed 41 checks with no violations or incomplete results at those widths.
 - [The ISO and checksum file](links.txt) each followed one redirect to a GitHub release attachment. Both returned HTTP 200. The release notes returned HTTP 200 directly.
 - The canonical and Open Graph URLs point to the [live site](https://kernelui.pages.dev/). Discord, Open Graph and Twitter use the same [1280 × 640 PNG](../assets/social-preview.png). The [180 × 180 touch icon](../apple-touch-icon.png) uses the [favicon path](../kui.svg) in light ink on desktop teal.

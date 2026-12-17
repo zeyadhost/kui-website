@@ -1,65 +1,55 @@
-Chromium 160.0.8195.19 axe-core 4.14.1
-320 CLS 0 horizontal 320 target issues 0
-360 CLS 0 horizontal 360 target issues 0
-375 CLS 0 horizontal 375 target issues 0
-390 CLS 0 horizontal 390 target issues 0
-tap sizes Dark mode 44x44, GitHub 78x48, Download ISO 169x52, host bridge and 283x46 inline, Desktop 66x48, Start menu 87x48, Files 44x48, Full size 350x197, Full size 350x197, Full size 350x197, Full size 350x197, this heap monit 124x20 inline, SHA256SUMS 114x21 inline, Copy checksum command 48x48, Copy QEMU command 48x48, Copy Terminal command 48x48, Source code 171x48, Release notes 171x48, Buildathon entr 171x48, Licences 171x48
-axe [42,[],[]]
-tab Skip to content > Dark mode > GitHub > Download ISO > host bridge and an OpenUI Gateway key > Desktop > Open the desktop capture at full size > Open the OpenUI example at full size > Read the OpenUI source for this heap monitor > SHA256SUMS > Copy checksum command > Copy QEMU command > Copy Terminal command > Source code > Release notes > Buildathon entry > Licences
-Denied selection sha256sum -c --ignore-missing SHA256SUMS
-414 CLS 0 horizontal 414 target issues 0
-428 CLS 0 horizontal 428 target issues 0
-540 CLS 0 horizontal 540 target issues 0
-576 CLS 0 horizontal 576 target issues 0
-600 CLS 0 horizontal 600 target issues 0
-768 CLS 0 horizontal 768 target issues 0
-820 CLS 0 horizontal 820 target issues 0
-1024 CLS 0 horizontal 1024 target issues 0
-1280 CLS 0 horizontal 1280 target issues 0
-1440 CLS 0 horizontal 1440 target issues 0
-tap sizes Dark mode 44x44, GitHub 78x48, Download ISO 198x52, host bridge and 290x20 inline, Desktop 66x48, Start menu 87x48, Files 44x48, Full size 768x432, Full size 768x432, Full size 768x432, Full size 768x432, this heap monit 124x20 inline, SHA256SUMS 114x21 inline, Copy checksum command 48x48, Copy QEMU command 48x48, Copy Terminal command 48x48, Source code 93x48, Release notes 103x48, Buildathon entr 118x48, Licences 65x48
-axe [42,[],[]]
-tab Skip to content > Dark mode > GitHub > Download ISO > host bridge and an OpenUI Gateway key > Desktop > Open the desktop capture at full size > Open the OpenUI example at full size > Read the OpenUI source for this heap monitor > SHA256SUMS > Copy checksum command > Copy QEMU command > Copy Terminal command > Source code > Release notes > Buildathon entry > Licences
-Denied selection sha256sum -c --ignore-missing SHA256SUMS
-1920 CLS 0 horizontal 1920 target issues 0
-No script 4 figures 3 commands
-[]
+17 December 2026 · homepage · local Wrangler
+HeadlessChrome/159.0.8154.112
+320px release labels, release links, commands, image decode and overflow OK
+360px release labels, release links, commands, image decode and overflow OK
+375px release labels, release links, commands, image decode and overflow OK
+390px release labels, release links, commands, image decode and overflow OK
+Focus order Skip to content > Dark mode > GitHub > Download ISO > pair your key by phone > Desktop > Open the desktop capture at full size > Open the OpenUI example at full size > Read the OpenUI source for this heap monitor > SHA256SUMS > Copy link to SHA256SUMS > Copy checksum command > Copy QEMU command > Copy Terminal command > Source code > Release notes > Buildathon entry > Licences
+axe-core 4.14.1 passes 41 with no violations or incomplete results
+All four copy targets and clipboard-denied fallbacks match
+Theme, tabs, viewer and Escape OK
+414px release labels, release links, commands, image decode and overflow OK
+428px release labels, release links, commands, image decode and overflow OK
+540px release labels, release links, commands, image decode and overflow OK
+576px release labels, release links, commands, image decode and overflow OK
+600px release labels, release links, commands, image decode and overflow OK
+768px release labels, release links, commands, image decode and overflow OK
+820px release labels, release links, commands, image decode and overflow OK
+1024px release labels, release links, commands, image decode and overflow OK
+1280px release labels, release links, commands, image decode and overflow OK
+1440px release labels, release links, commands, image decode and overflow OK
+Focus order Skip to content > Dark mode > GitHub > Download ISO > pair your key by phone > Desktop > Open the desktop capture at full size > Open the OpenUI example at full size > Read the OpenUI source for this heap monitor > SHA256SUMS > Copy link to SHA256SUMS > Copy checksum command > Copy QEMU command > Copy Terminal command > Source code > Release notes > Buildathon entry > Licences
+axe-core 4.14.1 passes 41 with no violations or incomplete results
+All four copy targets and clipboard-denied fallbacks match
+Theme, tabs, viewer and Escape OK
+1920px release labels, release links, commands, image decode and overflow OK
 
-Theme checks, Chromium 160.0.8195.19, axe-core 4.14.1
-390 px, system light, page dark, Dark mode button 44x44, pressed true. Page axe 43 passed, viewer axe 18 passed. 0 violations, 0 incomplete.
-390 px, system dark, page light, Dark mode button 44x44, pressed false. Page axe 43 passed, viewer axe 18 passed. 0 violations, 0 incomplete.
-1440 px, system light, page dark, Dark mode button 44x44, pressed true. Page axe 43 passed, viewer axe 18 passed. 0 violations, 0 incomplete.
-1440 px, system dark, page light, Dark mode button 44x44, pressed false. Page axe 43 passed, viewer axe 18 passed. 0 violations, 0 incomplete.
-Storage test denied, 7 states, 0 errors.
-Storage test quota, 7 states, 0 errors.
-Storage test invalid, 7 states, 0 errors.
-Storage test nojs, 3 states, 0 errors.
-Storage test dark, 7 states, 0 errors.
-Storage test light, 7 states, 0 errors.
-Storage test absent, 7 states, 0 errors.
+Pairing with synthetic credentials · local Wrangler
+Chrome/158.0.8127.108
+320px each box 29.5x52 grouped 5255-6236 and refused overrun
+360px each box 34.5x52 grouped 5255-6236 and refused overrun
+390px each box 38.3x52 grouped 5255-6236 and refused overrun
+430px each box 42.9x52 grouped 5255-6236 and refused overrun
+768px each box 48.5x52 grouped 5255-6236 and refused overrun
+1440px each box 48.5x52 grouped 5255-6236 and refused overrun
+PASS arrows, Home/End, empty Backspace, corrections, typing and pasting dash, full, partial, spaced, lowercase, overflow paste, bulk input
+PASS empty, incomplete and invalid submissions use the existing error, no lookup
+axe [40,[],[]]
+axe [40,[],[]]
+PASS expired, valid 6069-S5G3, verified code, change, sealed, one fetch, guest decryption and restart
 
-Chromium cold loads with cache disabled and all four CSS responses delayed by 450 ms
-390 px, saved light, system dark, light set by 12.0 ms, first paint 512 ms, first 10 frames rgb(247, 250, 249).
-390 px, saved null, system light, dark set by 9.7 ms, first paint 512 ms, first 10 frames rgb(15, 28, 30).
-390 px, saved dark, system light, dark set by 13.3 ms, first paint 512 ms, first 10 frames rgb(15, 28, 30).
-1440 px, saved light, system dark, light set by 8.4 ms, first paint 516 ms, first 10 frames rgb(247, 250, 249).
-1440 px, saved null, system light, dark set by 8.7 ms, first paint 508 ms, first 10 frames rgb(15, 28, 30).
-1440 px, saved dark, system light, dark set by 11.2 ms, first paint 508 ms, first 10 frames rgb(15, 28, 30).
-
-Firefox 161.0.1, layout.css.prefers-color-scheme.content-override set to 0 for dark and 1 for light
-390 first, system light, page dark, stored none, pressed true, first frame rgb(15, 28, 30).
-390 focus, system light, page dark, stored none, pressed true, focus theme-toggle, rgb(160, 241, 228) solid 2px.
-390 reload light, system light, page light, stored light, pressed false, first frame rgb(247, 250, 249).
-390 reload dark, system light, page dark, stored dark, pressed true, first frame rgb(15, 28, 30).
-1440 first, system light, page dark, stored none, pressed true, first frame rgb(15, 28, 30).
-1440 focus, system light, page dark, stored none, pressed true, focus theme-toggle, rgb(160, 241, 228) solid 2px.
-1440 reload light, system light, page light, stored light, pressed false, first frame rgb(247, 250, 249).
-1440 reload dark, system light, page dark, stored dark, pressed true, first frame rgb(15, 28, 30).
-390 first, system dark, page dark, stored none, pressed true, first frame rgb(15, 28, 30).
-390 focus, system dark, page dark, stored none, pressed true, focus theme-toggle, rgb(160, 241, 228) solid 2px.
-390 reload light, system dark, page light, stored light, pressed false, first frame rgb(247, 250, 249).
-390 reload dark, system dark, page dark, stored dark, pressed true, first frame rgb(15, 28, 30).
-1440 first, system dark, page dark, stored none, pressed true, first frame rgb(15, 28, 30).
-1440 focus, system dark, page dark, stored none, pressed true, focus theme-toggle, rgb(160, 241, 228) solid 2px.
-1440 reload light, system dark, page light, stored light, pressed false, first frame rgb(247, 250, 249).
-1440 reload dark, system dark, page dark, stored dark, pressed true, first frame rgb(15, 28, 30).
+Firefox · theme and pairing checks
+firefox/161.0.1
+website true 390 [ 390, 390, 2925, true, true, 'v0.3.0\n29.7 MB\nx86-64' ]
+Synthetic paste event [ '60 69-s5g3', true ]
+Firefox pair typing, correction and paste OK
+website true 1440 [ 1440, 1440, 3231, true, true, 'v0.3.0\n29.7 MB\nx86-64' ]
+Synthetic paste event [ '60 69-s5g3', true ]
+Firefox pair typing, correction and paste OK
+firefox/161.0.1
+website false 390 [ 390, 390, 2925, true, true, 'v0.3.0\n29.7 MB\nx86-64' ]
+Synthetic paste event [ '60 69-s5g3', true ]
+Firefox pair typing, correction and paste OK
+website false 1440 [ 1440, 1440, 3231, true, true, 'v0.3.0\n29.7 MB\nx86-64' ]
+Synthetic paste event [ '60 69-s5g3', true ]
+Firefox pair typing, correction and paste OK
