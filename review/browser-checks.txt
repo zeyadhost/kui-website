@@ -1,55 +1,86 @@
-17 December 2026 · homepage · local Wrangler
+20 December 2026 · v0.4.0 · local Wrangler
 HeadlessChrome/159.0.8154.112
-320px release labels, release links, commands, image decode and overflow OK
-360px release labels, release links, commands, image decode and overflow OK
-375px release labels, release links, commands, image decode and overflow OK
-390px release labels, release links, commands, image decode and overflow OK
+320px labels, targets, commands, images and overflow OK. Terminal to expand gap 20px.
+360px labels, targets, commands, images and overflow OK. Terminal to expand gap 20px.
+375px labels, targets, commands, images and overflow OK. Terminal to expand gap 20px.
+390px labels, targets, commands, images and overflow OK. Terminal to expand gap 20px.
 Focus order Skip to content > Dark mode > GitHub > Download ISO > pair your key by phone > Desktop > Open the desktop capture at full size > Open the OpenUI example at full size > Read the OpenUI source for this heap monitor > SHA256SUMS > Copy link to SHA256SUMS > Copy checksum command > Copy QEMU command > Copy Terminal command > Source code > Release notes > Buildathon entry > Licences
-axe-core 4.14.1 passes 41 with no violations or incomplete results
-All four copy targets and clipboard-denied fallbacks match
-Theme, tabs, viewer and Escape OK
-414px release labels, release links, commands, image decode and overflow OK
-428px release labels, release links, commands, image decode and overflow OK
-540px release labels, release links, commands, image decode and overflow OK
-576px release labels, release links, commands, image decode and overflow OK
-600px release labels, release links, commands, image decode and overflow OK
-768px release labels, release links, commands, image decode and overflow OK
-820px release labels, release links, commands, image decode and overflow OK
-1024px release labels, release links, commands, image decode and overflow OK
-1280px release labels, release links, commands, image decode and overflow OK
-1440px release labels, release links, commands, image decode and overflow OK
+dark axe-core 4.14.1 41 passes. Violations: [] Incomplete: []
+light axe-core 4.14.1 41 passes. Violations: [] Incomplete: []
+Manifest and three copy values plus all denied clipboard fallbacks OK.
+no-preference tab keys, common image box 20 506.953125 350 196.875 and four viewers, focus, scroll lock, X/scrim/Escape OK
+reduce tab keys, common image box 20 506.953125 350 196.875 and four viewers, focus, scroll lock, X/scrim/Escape OK
+Deep links and no-script image links OK
+414px labels, targets, commands, images and overflow OK. Terminal to expand gap 20px.
+428px labels, targets, commands, images and overflow OK. Terminal to expand gap 20px.
+540px labels, targets, commands, images and overflow OK. Terminal to expand gap 20px.
+576px labels, targets, commands, images and overflow OK. Terminal to expand gap 20px.
+600px labels, targets, commands, images and overflow OK. Terminal to expand gap 193px.
+768px labels, targets, commands, images and overflow OK. Terminal to expand gap 344px.
+820px labels, targets, commands, images and overflow OK. Terminal to expand gap 393px.
+1024px labels, targets, commands, images and overflow OK. Terminal to expand gap 421px.
+1280px labels, targets, commands, images and overflow OK. Terminal to expand gap 421px.
+1440px labels, targets, commands, images and overflow OK. Terminal to expand gap 421px.
 Focus order Skip to content > Dark mode > GitHub > Download ISO > pair your key by phone > Desktop > Open the desktop capture at full size > Open the OpenUI example at full size > Read the OpenUI source for this heap monitor > SHA256SUMS > Copy link to SHA256SUMS > Copy checksum command > Copy QEMU command > Copy Terminal command > Source code > Release notes > Buildathon entry > Licences
-axe-core 4.14.1 passes 41 with no violations or incomplete results
-All four copy targets and clipboard-denied fallbacks match
-Theme, tabs, viewer and Escape OK
-1920px release labels, release links, commands, image decode and overflow OK
+dark axe-core 4.14.1 41 passes. Violations: [] Incomplete: []
+light axe-core 4.14.1 41 passes. Violations: [] Incomplete: []
+Manifest and three copy values plus all denied clipboard fallbacks OK.
+no-preference tab keys, common image box 336 442.921875 768 432 and four viewers, focus, scroll lock, X/scrim/Escape OK
+reduce tab keys, common image box 336 442.921875 768 432 and four viewers, focus, scroll lock, X/scrim/Escape OK
+Deep links and no-script image links OK
+1920px labels, targets, commands, images and overflow OK. Terminal to expand gap 421px.
 
-Pairing with synthetic credentials · local Wrangler
-Chrome/158.0.8127.108
-320px each box 29.5x52 grouped 5255-6236 and refused overrun
-360px each box 34.5x52 grouped 5255-6236 and refused overrun
-390px each box 38.3x52 grouped 5255-6236 and refused overrun
-430px each box 42.9x52 grouped 5255-6236 and refused overrun
-768px each box 48.5x52 grouped 5255-6236 and refused overrun
-1440px each box 48.5x52 grouped 5255-6236 and refused overrun
-PASS arrows, Home/End, empty Backspace, corrections, typing and pasting dash, full, partial, spaced, lowercase, overflow paste, bulk input
-PASS empty, incomplete and invalid submissions use the existing error, no lookup
-axe [40,[],[]]
-axe [40,[],[]]
-PASS expired, valid 6069-S5G3, verified code, change, sealed, one fetch, guest decryption and restart
+Firefox · width, scroll width, page height, theme and release strip
+firefox/161.0.1
+390 390 3077 dark v0.4.0 50.5 MB x86-64
+Start, ArrowRight, Terminal, dialog, Escape and focus return passed
+1440 1440 3300 dark v0.4.0 50.5 MB x86-64
+Start, ArrowRight, Terminal, dialog, Escape and focus return passed
+firefox/161.0.1
+390 390 3077 light v0.4.0 50.5 MB x86-64
+1440 1440 3300 light v0.4.0 50.5 MB x86-64
 
-Firefox · theme and pairing checks
-firefox/161.0.1
-website true 390 [ 390, 390, 2925, true, true, 'v0.3.0\n29.7 MB\nx86-64' ]
-Synthetic paste event [ '60 69-s5g3', true ]
-Firefox pair typing, correction and paste OK
-website true 1440 [ 1440, 1440, 3231, true, true, 'v0.3.0\n29.7 MB\nx86-64' ]
-Synthetic paste event [ '60 69-s5g3', true ]
-Firefox pair typing, correction and paste OK
-firefox/161.0.1
-website false 390 [ 390, 390, 2925, true, true, 'v0.3.0\n29.7 MB\nx86-64' ]
-Synthetic paste event [ '60 69-s5g3', true ]
-Firefox pair typing, correction and paste OK
-website false 1440 [ 1440, 1440, 3231, true, true, 'v0.3.0\n29.7 MB\nx86-64' ]
-Synthetic paste event [ '60 69-s5g3', true ]
-Firefox pair typing, correction and paste OK
+Rendered command spacing
+firefox/161.0.1 15 widths, 61 same-line argument boundaries, minimum gap 9.00 px, no overflow
+HeadlessChrome/159.0.8154.112 15 widths, 61 same-line argument boundaries, minimum gap 9.00 px, no overflow
+
+Copied checksum command · asset masks 1=ISO, 2=desktop PNG, 4=captures ZIP
+LC_ALL=C sha256sum -c --ignore-missing SHA256SUMS | grep -Fx 'kui-v0.4.0-x86_64.iso: OK'
+PASS 0 rejected
+PASS 1 kui-v0.4.0-x86_64.iso: OK
+PASS 2 rejected
+PASS 3 kui-v0.4.0-x86_64.iso: OK
+PASS 4 rejected
+PASS 5 kui-v0.4.0-x86_64.iso: OK
+PASS 6 rejected
+PASS 7 kui-v0.4.0-x86_64.iso: OK
+PASS renamed rejected
+PASS corrupt rejected
+PASS removed ISO entry rejected
+PASS absent manifest rejected
+
+node scripts/check-pair.mjs
+PASS  CSP, no-store, mismatch on both sides, input bounds, origin and expiry checks
+PASS  publish, lookup, fixed X25519/HKDF/AES-GCM vector, single delivery, wrong token and tamper rejection
+PASS  five-way publish, seal and fetch races, stale token, concurrent cancellation
+PASS  live expiry before the minimum physical KV TTL
+PASS  separate per-code and per-IP lookup limits
+
+node --experimental-default-type=module scripts/check-lab-logs.mjs
+Lab log authorization, size, privacy, ordering, expiry and storage errors passed
+
+python3 scripts/check-social-preview.py
+Discord component embed  926 bytes
+social-preview.png  1280x640 RGB sRGB  11,355 B  bounds (320, 191, 960, 448)  margins (320, 191, 320, 192)  contrast 6.34:1
+
+kui 70b47c0 · make check (summary)
+Rust 333 passed, 0 failed
+Ran 6 tests in 0.016s
+OK
+Ran 5 tests in 0.002s
+OK
+Ran 11 tests in 0.063s
+OK
+Ran 4 tests in 0.002s
+OK
+python3 scripts/check-repo.py
