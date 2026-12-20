@@ -2,7 +2,7 @@
 
 [Allo](https://allo.joshpuckett.me/) sets both the name and the instructions. The square dot on the **i** and the curve of the **u** sit well beside the stepped desktop mark. Optical sizing keeps the strokes open at 18 px. In the comparison below, Geist makes a wider wordmark, Instrument Sans starts heavier, Manrope gives the **k** a sharper joint and Plex Light leaves more air between letters.
 
-JetBrains Mono is the terminal face in [kui’s design guide](https://github.com/zeyadhost/kui/blob/0458a84d7607339b0a8a29289797608f362244d7/DESIGN.md#L25). Its dotted zero and distinct pipe help when reading the ISO filename and copying the shell example. Geist Mono’s slashed zero competes with the slashes in paths.
+JetBrains Mono is the terminal face in [kui’s design guide](https://github.com/zeyadhost/kui/blob/70b47c050fda41d507102bd8477abeee181773cf/DESIGN.md#L25). Its dotted zero and distinct pipe help when reading the ISO filename and copying the shell example. Geist Mono’s slashed zero competes with the slashes in paths.
 
 | Use | Face and weight | CSS size |
 | --- | --- | --- |

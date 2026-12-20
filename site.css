@@ -1,5 +1,5 @@
 /* Hallmark · shape: Long Document · genre: modern-minimal · theme: custom · job: try · idea: "Boot the desktop shown here and run the command in its terminal." · vibe: "A working desktop beside its manual"
- * paper: #0F1C1E · accent: #75DBCC · display: Allo · body: Allo · hero: release above the framebuffer · nav: theme and source beside the name · footer: colophon · imagery: the product in QEMU · signature: CPU horse above a live shell
+ * paper: #0F1C1E · accent: #75DBCC · display: Allo · body: Allo · hero: release above the framebuffer · nav: theme and source beside the name · footer: colophon · imagery: the product in QEMU · signature: native Compact desktop and live heap trace
  * hero-review: fix · 3 findings · 3 resolved · finish-review: subagent · 3 findings · 3 resolved · gap: none
  * axes: dark/grotesk-sans/chromatic-teal · posture: restrained · brand: kui (DESIGN.md) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 · weakest: E, put each native pixel capture behind a direct full-size link for phones. */
@@ -291,10 +291,9 @@ pre code {
   min-width: 0;
   overflow-wrap: anywhere;
   font-size: var(--text-sm);
-  white-space: pre-wrap;
+  text-wrap: balance;
 }
 pre code span { display: inline-block; max-width: 100%; hyphens: none; }
-pre code { text-wrap: balance; }
 .copy {
   position: absolute;
   right: var(--space-2xs);
