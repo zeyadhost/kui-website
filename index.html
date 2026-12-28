@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#126864">
   <title>kui</title>
-  <meta name="description" content="Download kui, an experimental Rust operating system that draws windows from OpenUI Lang, and boot the x86-64 ISO in QEMU.">
+  <meta name="description" content="Watch the kui demo, download the x86-64 ISO and try the desktop in QEMU.">
   <link rel="canonical" href="https://kernelui.pages.dev/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="kui">
   <meta property="og:url" content="https://kernelui.pages.dev/">
   <meta property="og:title" content="kui">
-  <meta property="og:description" content="kui is an experimental x86-64 OS written in Rust that boots its own desktop and draws the windows a model describes.">
+  <meta property="og:description" content="kui is an experimental x86-64 operating system written in Rust. Describe a tool and kui draws it on your desktop.">
   <meta property="og:image" content="https://kernelui.pages.dev/assets/social-preview.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1280">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="The kui pixel diamond and wordmark in white on teal.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="kui">
-  <meta name="twitter:description" content="kui is an experimental x86-64 OS written in Rust that boots its own desktop and draws the windows a model describes.">
+  <meta name="twitter:description" content="kui is an experimental x86-64 operating system written in Rust. Describe a tool and kui draws it on your desktop.">
   <meta name="twitter:image" content="https://kernelui.pages.dev/assets/social-preview.png">
   <meta name="twitter:image:alt" content="The kui pixel diamond and wordmark in white on teal.">
   <script id="discord:component-embed" type="application/json">{
@@ -29,7 +29,7 @@
       "components": [
         {
           "type": 10,
-          "content": "# [kui](https://kernelui.pages.dev/)\nAn experimental x86-64 operating system written in Rust. It boots its own desktop and draws windows a model describes."
+          "content": "# [kui](https://kernelui.pages.dev/)\nkui is an experimental x86-64 operating system written in Rust. Describe a tool and kui draws it on your desktop."
         },
         {
           "type": 12,
@@ -59,7 +59,7 @@
       // Keep the dark default if storage is unavailable.
     }
   </script>
-  <link rel="stylesheet" href="fonts/type.css" fetchpriority="high">
+  <link rel="stylesheet" href="fonts/type.css" loading="lazy">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="site.css">
@@ -115,12 +115,32 @@
         </a>
         <span class="details" translate="no"><span>v0.4.0</span><span>50.5&nbsp;MB</span><span>x86-64</span></span>
       </div>
-      <p class="note"><span translate="no">OpenUI Gateway</span> needs internet access. Choose <span translate="no">Start → Gateway setup</span>, then <a href="/pair">pair your key by phone</a>.</p>
+      <p class="note">Boot from USB or <a href="#boot">try it in QEMU</a>. The built-in examples work offline.</p>
+
+      <figure class="film">
+        <video controls playsinline preload="none" width="1920" height="1080"
+          poster="media/launch.webp" aria-label="kui v0.4.0 launch film">
+          <source src="media/kui-v0.4.0-720p.mp4" media="(max-width: 48rem)" type="video/mp4">
+          <source src="media/kui-v0.4.0-1080p.mp4" type="video/mp4">
+          <track kind="captions" src="media/launch.vtt" srclang="en" label="English">
+          <a href="media/kui-v0.4.0-1080p.mp4">Watch the launch film</a>
+        </video>
+        <figcaption>
+          <span>kui v0.4.0 · 46 seconds</span>
+          <a href="media/film.txt">Transcript and credits</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="prose" aria-labelledby="compact">
+      <h2 id="compact">The next Compact desktop</h2>
+      <p>These screenshots show a development build running in QEMU. The v0.4.0 ISO has the lighter desktop shown in the film.</p>
 
       <div class="gallery" role="group" aria-label="kui desktop captures in QEMU">
         <div role="tablist" aria-label="Desktop captures" hidden>
           <button type="button" role="tab" id="tab-desktop" aria-controls="desktop">Desktop</button>
-          <button type="button" role="tab" id="tab-start" aria-controls="start">Start menu</button>
+          <button type="button" role="tab" id="tab-start" aria-controls="start">Start</button>
+          <button type="button" role="tab" id="tab-files" aria-controls="files">Files</button>
           <button type="button" role="tab" id="tab-terminal" aria-controls="terminal">Terminal</button>
         </div>
         <div class="capture" id="desktop">
@@ -130,10 +150,10 @@
                 <span>Full size</span>
                 <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
               </span>
-              <img src="captures/desktop.png" width="1280" height="720" fetchpriority="high"
-                alt="System shows two processors and a kernel heap graph above Run. An idle OpenUI window sits on the right.">
+              <img src="captures/desktop.png" width="1280" height="720" loading="lazy"
+                alt="System has the kui-compositor process selected. Plasma plots two waves beside it, with Run open below.">
             </a>
-            <figcaption>Compact in QEMU. Type <code translate="no">openui3d</code> in Terminal to take apart a desk fan.</figcaption>
+            <figcaption>System lists running processes while Plasma draws two waves.</figcaption>
           </figure>
         </div>
         <div class="capture" id="start">
@@ -144,9 +164,22 @@
                 <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
               </span>
               <img src="captures/start.png" width="1280" height="720" loading="lazy"
-                alt="The Start menu with Run selected and Gateway setup near the bottom, above About kui.">
+                alt="The Examples submenu highlights Plasma between Synth and Hardware.">
             </a>
-            <figcaption>Start in QEMU. Choose Apps for DOOM shareware. In Run, <code translate="no">/weather</code>, <code translate="no">/help</code> and <code translate="no">/issues</code> open offline samples. Live requests spend Monid credit.</figcaption>
+            <figcaption>Choose Start → Examples → Plasma to try the wave controls.</figcaption>
+          </figure>
+        </div>
+        <div class="capture" id="files">
+          <figure>
+            <a href="captures/files.png" aria-label="Open the Files capture at full size">
+              <span class="expand" aria-hidden="true">
+                <span>Full size</span>
+                <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
+              </span>
+              <img src="captures/files.png" width="1280" height="720" loading="lazy"
+                alt="Files shows /bin in descending size order with python3 selected above doom.">
+            </a>
+            <figcaption>Sort by size in Files to see which programs take up the most space.</figcaption>
           </figure>
         </div>
         <div class="capture" id="terminal">
@@ -157,9 +190,9 @@
                 <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
               </span>
               <img src="captures/terminal.png" width="1280" height="720" loading="lazy"
-                alt="Terminal shows the kui:/$ prompt in front of System and Run on the teal desktop.">
+                alt="Terminal shows HELLO followed by memory use, disk space and uptime. Plasma is running on the right.">
             </a>
-            <figcaption>Terminal in QEMU. Try <code translate="no">seq 100 | more</code>, edit with <code translate="no">mg</code> or run CPython with <code translate="no">python3</code>. SSH is off at boot.</figcaption>
+            <figcaption>Check memory with <code translate="no">free</code> and disk space with <code translate="no">df</code>.</figcaption>
           </figure>
         </div>
       </div>
@@ -239,21 +272,19 @@
     </section>
 
     <section class="prose" aria-labelledby="openui">
-      <h2 id="openui">How kui draws a window</h2>
-      <p><span translate="no">kui</span> boots from USB, runs some static Linux binaries and has its own kernel, shell and window manager.</p>
-      <p>After pairing, use Run or <code translate="no">gateway ask</code>. The AI layer is thin. A model writes <span translate="no">OpenUI Lang</span>. The kernel draws live controls in the framebuffer.</p>
+      <h2 id="openui">A live memory graph</h2>
+      <p>Choose Start → Examples → Hardware. The OpenUI program on the right reads memory use once a second and plots it on the left.</p>
       <figure class="example">
-        <a href="captures/heap.png" aria-label="Open the OpenUI example at full size">
+        <a href="captures/heap.png" aria-label="Open the Hardware graph at full size">
           <span class="expand" aria-hidden="true">
             <span>Full size</span>
             <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
           </span>
           <img src="captures/heap.png" width="1280" height="720" loading="lazy"
-            alt="A heap monitor showing three peaks in memory use, beside the nine lines of OpenUI Lang that define it.">
+            alt="Hardware shows two peaks in kernel memory use. The OpenUI window beside it shows the program behind the graph.">
         </a>
-        <figcaption><a href="heap.oui.txt" aria-label="Read the OpenUI source for this heap monitor">Heap monitor</a> in QEMU. Each peak marks a <code translate="no">horse</code> launch.</figcaption>
+        <figcaption>Development build. Each peak marks a run of <code translate="no">horse</code>. <a href="heap.oui.txt">Read the OpenUI program</a>.</figcaption>
       </figure>
-      <p>Try <code translate="no">/pulse</code> offline in Run. Approve the module and task, then approve switching from 2 Hz to 10 Hz.</p>
     </section>
 
     <section class="guide" aria-labelledby="boot">
@@ -268,36 +299,20 @@
           <pre><code translate="no"><span>LC_ALL=C sha256sum -c</span> <span>--ignore-missing SHA256SUMS</span> <span>| grep -Fx</span> <span>'kui-v0.4.0-x86_64.iso: OK'</span></code></pre>
         </li>
         <li>
-          <p>Boot Compact only after <code translate="no">OK</code>.</p>
+          <p>Boot Compact after <code translate="no">OK</code>.</p>
           <pre><code translate="no"><span>qemu-system-x86_64</span> <span>-cpu max</span> <span>-m 512 -smp 2</span> <span>-cdrom</span> <span>kui-v0.4.0-x86_64.iso</span> <span>-boot order=d</span></code></pre>
-          <p class="note">Rebooting clears <code translate="no">/home</code>, including keys.</p>
+          <p class="note">With this command, rebooting clears files and keys.</p>
         </li>
         <li>
-          <p>In Terminal (<kbd translate="no">F3</kbd>), expect <code translate="no">HELLO</code>.</p>
+          <p>Open Terminal with <kbd translate="no">F3</kbd>. Expect <code translate="no">HELLO</code>.</p>
           <pre><code translate="no">echo hello | uppercase</code></pre>
-          <p class="note">Wat’s v0.1.7 notebook (<code translate="no">wat</code>) may incur charges.</p>
         </li>
       </ol>
-    </section>
-
-    <section class="limits" aria-labelledby="limits">
-      <h2 id="limits">Limits</h2>
-      <ul role="list">
-        <li>Bare metal uses CPU rendering. GPU acceleration requires QEMU.</li>
-        <li>Intel 8260 Wi-Fi needs a separate experimental build. Latitude 5450 Wi-Fi, Gateway replies and receipt printing remain unverified.</li>
-        <li>The shell special-cases <code translate="no">ls /home</code>. <code translate="no">ls -l</code> runs <code translate="no">/bin/ls</code>.</li>
-        <li><code translate="no">emacs</code> starts <code translate="no">mg</code>. There’s no GNU Emacs GUI.</li>
-      </ul>
+      <p class="note">For online prompts, choose <span translate="no">Start → Gateway setup</span> and <a href="/pair">pair by phone</a>.</p>
     </section>
   </main>
 
   <footer class="container">
-    <p class="video">
-      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-        <path d="M2 4h16v12H2zM2 8h4m-4 4h4m8-4h4m-4 4h4M6 4v12m8-12v12"/>
-      </svg>
-      Demo video coming soon
-    </p>
     <nav aria-label="Project links">
       <a href="https://github.com/zeyadhost/kui">Source code</a>
       <a href="https://github.com/zeyadhost/kui/releases/tag/v0.4.0">Release notes</a>

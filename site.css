@@ -1,5 +1,5 @@
 /* Hallmark · shape: Long Document · genre: modern-minimal · theme: custom · job: try · idea: "Boot the desktop shown here and run the command in its terminal." · vibe: "A working desktop beside its manual"
- * paper: #0F1C1E · accent: #75DBCC · display: Allo · body: Allo · hero: release above the framebuffer · nav: theme and source beside the name · footer: colophon · imagery: the product in QEMU · signature: native Compact desktop and live heap trace
+ * paper: #0F1C1E · accent: #75DBCC · display: Allo · body: Allo · hero: release above the film · nav: theme and source beside the name · footer: colophon · imagery: the product in QEMU · signature: native Compact desktop and live heap trace
  * hero-review: fix · 3 findings · 3 resolved · finish-review: subagent · 3 findings · 3 resolved · gap: none
  * axes: dark/grotesk-sans/chromatic-teal · posture: restrained · brand: kui (DESIGN.md) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 · weakest: E, put each native pixel capture behind a direct full-size link for phones. */
@@ -156,6 +156,9 @@ figure > a:is(:hover, :focus-visible) .expand { color: var(--color-ink); }
 }
 @media (max-width: 22rem) {
   [role="tab"] { font-size: var(--text-xs); }
+  [role="tablist"] { margin-right: 0; }
+  [role="tabpanel"] .expand { top: auto; bottom: 0; }
+  .capture figcaption { padding-right: var(--space-2xl); }
 }
 
 .prose {
@@ -318,30 +321,32 @@ pre code span { display: inline-block; max-width: 100%; hyphens: none; }
   z-index: 1;
 }
 
-.limits {
-  margin-top: var(--space-3xl);
-  padding-top: var(--space-2xl);
-  border-top: 1px solid var(--color-rule);
-}
-.limits ul { padding: 0; margin: var(--space-lg) 0 0; }
-.limits li {
-  list-style: none;
-  max-width: 62ch;
-}
-.limits li + li { margin-top: var(--space-md); }
 footer { padding-block: var(--section-gap) var(--space-2xl); color: var(--color-muted); }
-.video {
-  display: flex;
-  gap: var(--space-sm);
-  align-items: center;
-  padding-bottom: var(--space-lg);
-  border-bottom: 1px solid var(--color-rule);
+.film { margin-top: var(--space-lg); }
+.film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  background: var(--color-surface);
 }
+.film figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-sm);
+  margin-top: var(--space-2xs);
+}
+.film figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
+.guide > .note { margin-top: var(--space-lg); }
 nav {
   display: flex;
   gap: var(--space-lg);
   flex-wrap: wrap;
-  margin-top: var(--space-md);
+  border-top: 1px solid var(--color-rule);
+  padding-top: var(--space-md);
 }
 nav a {
   display: inline-flex;
@@ -356,8 +361,8 @@ nav a {
   .example { margin-top: var(--space-lg); }
   .example figcaption { padding-right: var(--space-2xl); }
   footer { padding-top: var(--space-2xl); }
-  .guide, .limits { margin-top: var(--space-2xl); }
-  .limits { padding-top: var(--space-xl); }
+  .guide { margin-top: var(--space-2xl); }
+  .film figcaption { font-size: var(--text-xs); }
   ol { margin-top: var(--space-lg); }
   ol li + li { margin-top: var(--space-lg); }
   pre { margin-left: calc(-1 * var(--space-xl)); }

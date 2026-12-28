@@ -113,7 +113,7 @@ function complete() {
   again.hidden = false;
   find('#step').textContent = '2 of 2';
   title.textContent = 'Key sent';
-  intro.textContent = 'Check your kui screen to confirm it received the key. You can close this tab.';
+  intro.textContent = 'Check your kui screen to confirm the key arrived. You can close this tab.';
   title.focus();
 }
 
@@ -155,7 +155,7 @@ check.addEventListener('submit', async event => {
     if (response.status === 429) message = 'Too many checks. Wait a minute and try again.';
     if (response.status !== 200) throw new Error();
     const { pub } = await response.json();
-    message = 'The public key doesn’t match your code. Start a new pairing on kui.';
+    message = 'This code doesn’t match the device. Start pairing again on kui.';
     const publicKey = await verifyGuest(code, pub);
     if (task !== active) return;
     clear();
@@ -171,7 +171,7 @@ check.addEventListener('submit', async event => {
     if (task !== active) return;
     start();
     error.textContent = exception.name === 'NotSupportedError'
-      ? 'This browser can’t use X25519. Try an updated browser.' : message;
+      ? 'This browser can’t encrypt your key. Try an updated browser.' : message;
   }
 });
 
