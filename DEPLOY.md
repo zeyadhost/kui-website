@@ -18,7 +18,18 @@ If the domain changes, update the canonical link, `og:url`, `og:image`, `twitter
 
 Run `python3 scripts/check-social-preview.py` with Pillow and Chrome installed to check the sharing tags, raw Discord payload size and structure, touch icon and preview artwork. This local check is optional for deployment. Use the [Embed Debugger](https://discord.com/developers/embeds) to check Discord’s rendering.
 
-When the demo MP4 is ready, replace the status line in the footer with a player and captions. Until then the page makes no video request.
+## Launch film
+
+Keep the master outside the Pages directory. The native player uses a [poster](media/launch.webp), `preload="none"`, [English captions](media/launch.vtt) and a [transcript with credits](media/film.txt). The player requests video on play. The two H.264 copies put the MP4 index first and keep the original AAC audio.
+
+| Viewport | File | Bytes | Frame rate |
+| --- | --- | ---: | ---: |
+| Up to 48 rem | [720p](media/kui-v0.4.0-720p.mp4) | 9,768,732 | 30 fps |
+| Wider | [1080p](media/kui-v0.4.0-1080p.mp4) | 25,279,993 | 60 fps |
+
+Keep each file under 25 MiB. The Python server above can preview the layout but may ignore byte ranges. Pages also returned a full 200 response for partial requests in the initial preview. [The media Function](functions/media/%5Bfilm%5D.js) handles single ranges so Chromium can seek. Only the two MP4 paths in [the routes file](_routes.json) use it. When replacing a film, version the filenames and update the HTML, routes, local length fallbacks and [range test](scripts/check-film.mjs) together.
+
+Run `node scripts/check-film.mjs` against Wrangler on port 8788, or pass a Pages preview URL as the first argument. Check a forward seek, captions and fullscreen on both sizes before publishing.
 
 ## Pairing storage
 

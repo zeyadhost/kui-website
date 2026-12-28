@@ -1,6 +1,6 @@
 # kui website
 
-This repository holds the download page and boot guide for [kui](https://github.com/zeyadhost/kui). The download guide and the [phone pairing page](pair.html) are static HTML with no build step. Cloudflare Pages Functions handle the pairing relay. Make changes to the operating system in [zeyadhost/kui](https://github.com/zeyadhost/kui).
+This repository holds the launch film, download page and boot guide for [kui](https://github.com/zeyadhost/kui). The download guide and the [phone pairing page](pair.html) are static HTML with no build step. Cloudflare Pages Functions handle the pairing relay and video seeking. Make changes to the operating system in [zeyadhost/kui](https://github.com/zeyadhost/kui).
 
 ## Preview
 

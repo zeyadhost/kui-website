@@ -1,5 +1,11 @@
 {
   "version": 1,
-  "include": ["/api/pair", "/api/pair/*", "/api/lab-logs"],
+  "include": [
+    "/api/pair",
+    "/api/pair/*",
+    "/api/lab-logs",
+    "/media/kui-v0.4.0-720p.mp4",
+    "/media/kui-v0.4.0-1080p.mp4"
+  ],
   "exclude": []
 }

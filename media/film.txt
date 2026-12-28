@@ -1,0 +1,35 @@
+kui v0.4.0 • 46 seconds
+
+The film has music, typing and clicks, with no spoken dialogue.
+
+00:00  Someone types “Plot memory use” in Run. An OpenUI query appears.
+       The Hardware window draws a graph and shows system activity.
+00:10  Plasma asks to load a module. After approval, two waves move across
+       its canvas. The film turns those curves into ribbons in 3D.
+00:21  A laptop boots kui and shows its running processes.
+00:26  In Pulse, the user reviews and approves changing the task’s target
+       from two calls a second to ten. The call counter speeds up.
+00:31  A practice log appears. Someone types “print 192.0.2.40 a4”.
+       A printer feeds out a matching sheet with a session code.
+00:41  “The OS you change by asking.” The kui logo and project links appear.
+
+The 3D ribbons illustrate Plasma’s traces. The printer shot shows the page
+coming out, without identifying which computer sent it.
+
+Credits
+
+“707 Strut” by Grumplefunk, via Free Music Archive, CC BY 4.0.
+Edited, sped up from 120 to 128 BPM, synchronized to picture, ducked
+and mixed with recorded effects for kui v0.4.0.
+https://freemusicarchive.org/music/grumplefunk/single/707-strut/
+https://creativecommons.org/licenses/by/4.0/
+
+“Computer keyboard” by russiandoll, PDSounds 555, public domain.
+“Apple Magic Mouse, Single Click” by Joseph Sardin, BigSoundBank 1742, CC0.
+The editor trimmed, panned and adjusted the levels of these sounds.
+
+kui and its artwork © 2026 zeyadhost (MIT, ../captures/kui-LICENSE).
+IBM Carbon icons © 2015 IBM Corp. See notices/Carbon-LICENSE and
+notices/Carbon-NOTICE for the Apache 2.0 terms and adaptations.
+Allo, Inter and JetBrains Mono use the SIL Open Font License 1.1.
+See notices/ and ../fonts/ for font credits and licences.

@@ -2,7 +2,7 @@
 
 [Allo](https://allo.joshpuckett.me/) sets both the name and the instructions. The square dot on the **i** and the curve of the **u** sit well beside the stepped desktop mark. Optical sizing keeps the strokes open at 18 px. In the comparison below, Geist makes a wider wordmark, Instrument Sans starts heavier, Manrope gives the **k** a sharper joint and Plex Light leaves more air between letters.
 
-JetBrains Mono is the terminal face in [kui’s design guide](https://github.com/zeyadhost/kui/blob/70b47c050fda41d507102bd8477abeee181773cf/DESIGN.md#L25). Its dotted zero and distinct pipe help when reading the ISO filename and copying the shell example. Geist Mono’s slashed zero competes with the slashes in paths.
+JetBrains Mono is the v0.4.0 terminal face in [kui’s design guide](https://github.com/zeyadhost/kui/blob/70b47c050fda41d507102bd8477abeee181773cf/DESIGN.md#L25). Its dotted zero and distinct pipe help when reading the ISO filename and copying the shell example. Geist Mono’s slashed zero competes with the slashes in paths.
 
 | Use | Face and weight | CSS size |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ JetBrains Mono is the terminal face in [kui’s design guide](https://github.com
 | Commands and inline code | JetBrains Mono 400 | 15–16 px blocks, 0.9 em inline |
 | Pairing code boxes | JetBrains Mono 400 | 20–24 px |
 
-The two SIL OFL subsets live in [type.css](fonts/type.css). FontTools trimmed [Allo 1.2.4](https://allo.joshpuckett.me/downloads/Allo-1.2.4.zip) to weights 320–560, fixed roundness at 30 and kept optical sizes 9–32 on auto. JetBrains Mono comes from `@fontsource-variable/jetbrains-mono` 5.3.1. The WOFF2 files weigh 67,524 and 5,220 bytes before base64 encoding. The browser gets both in one high-priority local stylesheet. Both licence files travel with the stylesheet. Keep the [Allo OFL](fonts/allo-OFL.txt) and [JetBrains Mono OFL](fonts/jetbrains-mono-OFL.txt) with any redistributed copies.
+The two SIL OFL subsets live in [type.css](fonts/type.css). FontTools trimmed [Allo 1.2.4](fonts/allo.woff2) to weights 320–560, fixed roundness at 30 and kept optical sizes 9–32 on auto. JetBrains Mono comes from `@fontsource-variable/jetbrains-mono` 5.3.1. The WOFF2 files weigh 67,524 and 5,220 bytes before base64 encoding. The browser gets both in one high-priority local stylesheet. Both licence files travel with the stylesheet. Keep the [Allo OFL](fonts/allo-OFL.txt) and [JetBrains Mono OFL](fonts/jetbrains-mono-OFL.txt) with any redistributed copies.
 
 The [pairing stylesheet](fonts/pair.css) loads the identical WOFF2 bytes from this origin as files, so its content security policy can exclude data URLs. The download page still uses the embedded subsets.
 

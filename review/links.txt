@@ -1,12 +1,15 @@
-20 December 2026 | HEAD with redirects | homepage, pairing, social metadata and static assets
+28 December 2026 | HEAD with redirects | Pages preview paths and remote URLs
+200 (0 redirects) #boot
 200 (0 redirects) #main
 200 (0 redirects) /
 200 (0 redirects) /apple-touch-icon.png
 200 (0 redirects) /pair
+200 (0 redirects) ?view=files
 200 (0 redirects) ?view=start
 200 (0 redirects) ?view=terminal
 200 (0 redirects) base.css
 200 (0 redirects) captures/desktop.png
+200 (0 redirects) captures/files.png
 200 (0 redirects) captures/heap.png
 200 (0 redirects) captures/start.png
 200 (0 redirects) captures/terminal.png
@@ -17,15 +20,33 @@
 200 (0 redirects) fonts/type.css
 200 (0 redirects) github.svg
 200 (0 redirects) heap.oui.txt
+200 (0 redirects) https://allo.joshpuckett.me/
+200 (0 redirects) https://creativecommons.org/licenses/by/4.0/
+200 (0 redirects) https://developers.cloudflare.com/kv/concepts/how-kv-works/
+200 (0 redirects) https://discord.com/developers/embeds
+200 (0 redirects) https://docs.discord.com/developers/link-previews/component-embeds
+200 (0 redirects) https://freemusicarchive.org/music/grumplefunk/single/707-strut/
+200 (0 redirects) https://github.com/carbon-design-system/carbon/tree/a2cee90e7ac2c531ba390be017ba1dcbb110ae21/packages/icons/src/svg
+200 (0 redirects) https://github.com/nestoris/Win98SE/tree/a837b57a47242d6eefe63cadc9e6906a5be7e7a6/SE98
 200 (0 redirects) https://github.com/zeyadhost/kui
 200 (0 redirects) https://github.com/zeyadhost/kui#licenses
+200 (0 redirects) https://github.com/zeyadhost/kui/blob/70b47c050fda41d507102bd8477abeee181773cf/DESIGN.md#L25
+200 (0 redirects) https://github.com/zeyadhost/kui/issues/17
 200 (1 redirects) https://github.com/zeyadhost/kui/releases/download/v0.4.0/SHA256SUMS
 200 (1 redirects) https://github.com/zeyadhost/kui/releases/download/v0.4.0/kui-v0.4.0-x86_64.iso
 200 (0 redirects) https://github.com/zeyadhost/kui/releases/tag/v0.4.0
+200 (0 redirects) https://github.com/zeyadhost/kui/tree/70b47c050fda41d507102bd8477abeee181773cf
+200 (0 redirects) https://github.com/zeyadhost/kui/tree/main/assets
 200 (0 redirects) https://kernelui.pages.dev/
 200 (0 redirects) https://kernelui.pages.dev/assets/social-preview.png
 200 (1 redirects) https://www.burnthechat.com/?project=f0910e2a-63fe-4180-8d26-2dbf78d54237
+200 (1 redirects) https://www.rfc-editor.org/rfc/rfc7748#section-6.1
 200 (0 redirects) kui.svg
+200 (0 redirects) media/film.txt
+200 (0 redirects) media/kui-v0.4.0-1080p.mp4
+200 (0 redirects) media/kui-v0.4.0-720p.mp4
+200 (0 redirects) media/launch.vtt
+200 (0 redirects) media/launch.webp
 200 (0 redirects) pair-crypto.js
 200 (0 redirects) pair-protocol.js
 200 (0 redirects) pair.css
@@ -33,19 +54,5 @@
 200 (0 redirects) site.css
 200 (0 redirects) tokens.css
 200 (0 redirects) viewer.js
-
-Additional evidence and documentation links
-200 (0 redirects) https://allo.joshpuckett.me/
-200 (0 redirects) https://allo.joshpuckett.me/downloads/Allo-1.2.4.zip
-200 (0 redirects) https://developers.cloudflare.com/kv/concepts/how-kv-works/
-200 (0 redirects) https://discord.com/developers/embeds
-200 (0 redirects) https://docs.discord.com/developers/link-previews/component-embeds
-200 (0 redirects) https://github.com/zeyadhost/kui/blob/70b47c050fda41d507102bd8477abeee181773cf/DESIGN.md#L25
-200 (0 redirects) https://github.com/zeyadhost/kui/issues/17
-200 (1 redirects) https://github.com/zeyadhost/kui/releases/download/v0.4.0/kui-v0.4.0-captures.zip
-200 (1 redirects) https://github.com/zeyadhost/kui/releases/download/v0.4.0/kui-v0.4.0-desktop.png
-200 (0 redirects) https://github.com/zeyadhost/kui/tree/70b47c050fda41d507102bd8477abeee181773cf
-200 (0 redirects) https://github.com/zeyadhost/kui/tree/main/assets
-200 (1 redirects) https://www.rfc-editor.org/rfc/rfc7748#section-6.1
-46 local documentation paths verified on disk
-46 of 46 returned HTTP 200
+50 local documentation paths verified on disk
+55 of 55 returned HTTP 200

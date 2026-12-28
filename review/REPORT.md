@@ -1,51 +1,53 @@
 # kui website review
 
-20 December 2026 · [Homepage](../index.html) · [Deployment notes](../DEPLOY.md) · [Font comparison](../FONTS.md) · [Claim audit](../CLAIMS.md)
+28 December 2026 · [Homepage](../index.html) · [Deployment](../DEPLOY.md) · [Typography](../FONTS.md) · [Claim audit](../CLAIMS.md)
 
-## Release checks
+## Download and desktop
 
-- All four [v0.4.0 assets](https://github.com/zeyadhost/kui/releases/tag/v0.4.0) returned 200 and matched the [recorded sizes and SHA-256 digests](../CLAIMS.md#release-and-capture-record). The published manifest verified the ISO, PNG and ZIP.
-- The copied checksum command passed all 12 cases. It accepted a valid ISO with either, both or neither of the capture assets. It rejected missing, renamed and corrupt ISOs, a missing manifest and a manifest without the ISO entry.
-- QEMU 11.1.4 TCG booted the published ISO with `-cpu max -m 512 -smp 2` and optical boot. F3 opened Terminal. The [test capture](terminal-check.png) shows the guide’s `HELLO` result. The gallery’s [Terminal](../captures/terminal.png) shows the empty prompt from the release archive.
-- A separate KVM boot reproduced the [heap trace](../captures/heap.png). All three peaks appeared after the serial sender disconnected. Both guests ran offline. Neither boot exercised the intermittent [UEFI USB firmware timeout](https://github.com/zeyadhost/kui/issues/17). Physical Wi-Fi, a Gateway reply and a printed receipt on the Latitude remain unverified.
-- `make check` passed in an isolated checkout of [70b47c0](https://github.com/zeyadhost/kui/tree/70b47c050fda41d507102bd8477abeee181773cf). The [check output](browser-checks.txt) also covers lab log handling, pairing with fixed vectors and the 1280 × 640 social image.
-- [HEAD checks](links.txt) followed redirects on both pages, the sharing metadata, static files and linked documentation. The ISO and SHA256SUMS each followed one redirect to the release attachment. The canonical URL still points to [production](https://kernelui.pages.dev/). Its HTTP status alone does not establish which commit is live.
+The [v0.4.0 release](https://github.com/zeyadhost/kui/releases/tag/v0.4.0) still supplies the 50.5 MB ISO. I fetched the ISO and SHA256SUMS, verified their digests and ran the exact checksum pipeline. The [release boot](terminal-check.png) shows F3 and the guide’s HELLO result in QEMU with 512 MiB and two virtual CPUs. The [development captures](../CLAIMS.md#development-captures) came from a separate boot. All five are native 1280 × 720 QMP screenshots. The social artwork contains the logo alone.
+
+[Link checks](links.txt) cover the site, sharing metadata, film credits, documentation and release attachments. The [browser results](browser-checks.txt) include local Wrangler and the automatic branch preview at 42967ba. The preview used the same player, page, media and Functions as the documentation update. No production publish was requested.
+
+## Film
+
+Both copies decoded end to end. They preserve the original 16:9 framing, 46-second timeline and AAC bytes. The player made zero MP4 requests before play. The poster weighs 221,766 bytes. A single headless test per viewport measured time from initiating playback to the playing event on the preview. These are observations on this connection, not mobile network benchmarks.
+
+| Browser | 390 × 844, 720p30 | 1440 × 900, 1080p60 |
+| --- | ---: | ---: |
+| Chromium 158 (Brave) | 773 ms | 1,192 ms |
+| Firefox 161 | 948 ms | 947 ms |
+
+The initial static preview returned 200 for a partial request. Chromium played but could not seek. The [range test](../scripts/check-film.mjs) now passes locally and on Pages for both MP4s. Five partial requests per file returned 206 and the right bytes. An out-of-bounds request returned 416. Both full downloads matched the checked-in files. Both browsers sought to 31.8 seconds, displayed the active English cue and entered and exited fullscreen at both sizes.
 
 ## Screenshots
 
-Firefox 161.0.1 captured the page at 1×. The dark screenshots show a fresh visit with the system set to light. The light screenshots show the saved choice after a reload with the system set to dark.
+Firefox at 1×, with the default dark theme and after selecting light. These are desktop browser viewports, including phone widths.
 
-| Width | Dark | Light | Terminal viewer |
+| Width | Dark | Light | Files viewer |
 | --- | --- | --- | --- |
 | 1440 px | [Full page](firefox-dark-1440.png) | [Full page](kui-1440.png) | [1440 × 900](overlay-1440.png) |
 | 390 px | [Full page](firefox-dark-390.png) | [Full page](kui-390.png) | [390 × 844](overlay-390.png) |
 
 ## Visual and keyboard review
 
-The reference was the existing teal workbench page at `1c3ea04`. Its 48 rem column, palette, typefaces and motion settings stay in place.
+The starting point was the teal workbench page at 9bdd282. The column, type, tokens and motion settings stay in place.
 
-| Area | What to preserve | What changed or needed attention | Result at 390 and 1440 px |
+| Area | Original intent | What needed attention | Result |
 | --- | --- | --- | --- |
-| Download | Version, size and architecture beside or below the button | New release size and target | v0.4.0, 50.5 MB and x86-64 stay together. |
-| Gallery | Three native frames with the same bounds | Terminal has a longer label than Files | All tabs are 48 px high. The expand control stays clear. |
-| Captions | Describe the visible screen and give readers something to try | The old desktop showed a different scene | The first frame shows System, Run and OpenUI. Each command is a suggestion. |
-| Heap | Legible source and trace in the viewer | The earlier frame lacked evidence for this ISO | A fresh capture shows all nine lines and three peaks. |
-| Guide | Match displayed and copied commands | Firefox collapsed two spaces between balanced code spans | Normal whitespace preserved at least 9 px between adjacent arguments on the same line in both browsers. |
-| Limits | Keep hardware caveats visible | The Wi-Fi build and printer need separate qualifications | The limitations stay in the page flow without an extra interaction. |
+| Header | Keep the download easy to find | The film needs room near the top | The button and version stay above the player at both widths. |
+| Player | Fit the existing column | A fixed video size would overflow phones | The poster and video share a 16:9 box, 350 or 768 px wide. |
+| Gallery | Keep tabs and expand controls separate | Files adds a fourth label | Tabs stay 48 px tall. At 320 px, expand moves to the caption. |
+| Captions | Identify the pictured build | New Compact differs from the ISO | The gallery introduction and graph caption identify development screens. |
+| Boot guide | Put requirements at the relevant step | Rebooting loses session data | The warning follows the QEMU command. Four copy values match their sources. |
+| Pairing | Keep the two-step flow | Some messages used encryption jargon | The code boxes and key handling stay intact. The copy explains what to do next. |
 
-[Browser results](browser-checks.txt) cover 15 widths from 320 to 1920 px. Chromium checked all four copy targets and their clipboard-denied paths, GET query links for each tab, the no-script gallery and both motion preferences. Arrow keys, Home and End select a capture. The visible image keeps its dimensions. The viewer locks scrolling, closes on Escape, X or backdrop click and returns focus to its trigger. Firefox also passed Start menu → Terminal → viewer → Escape.
+Both engines passed the layout sweep at 14 widths from 320 to 1920 px. All five images opened, closed and returned focus. The tabbed images kept the same bounds. Chromium also checked Arrow keys, Home, End, the Files deep link, reduced motion, scroll lock, scrim dismissal, clipboard denial and no-script image links. Axe passed 42 checks with zero violations or incomplete results in each theme at 390 and 1440 px on the homepage. The [original animation checks](motion-checks.txt) are historical.
 
-The skip link comes first. Tab reaches the theme button, source, download, pairing link, selected tab and visible image before the example, guide and footer. In each theme at 390 and 1440 px, axe-core 4.14.1 passed 41 checks with no violations or incomplete results. The [original compositor tests](motion-checks.txt) are historical evidence for the unchanged motion code.
+## Copy and automated checks
 
-## Copy and lint
-
-I checked the revised copy against Humanizer’s 26 patterns and the [tagged sources](../CLAIMS.md). The guide keeps optional commands out of the boot sequence. Pulse names both approvals, and the notes flag possible charges for Wat and Monid. The demo video slot remains text only.
-
-[Hallmark Sloplint output](sloplint.txt) covers the homepage and the pairing page. Both passed the rendered checks with zero failures, reflex findings or warnings.
-
-## Phone pairing
-
-The relay checks ran against a fresh local Wrangler database and KV store with fixed test data. They covered code and key mismatch, expiry, one-time fetch, concurrency, cancellation and rate limits. No real key or external Gateway request was used. The pairing UI is unchanged. The [eight boxes](pair-390.png) and [verified test code](pair-verified-390.png) are reference screenshots from 17 December.
+- I reviewed the headline, instructions, captions, transcript and phone messages with antislop-copywriting and Humanizer’s 26 patterns. The feature lists gave way to concrete tasks, including sorting programs by size and watching the heap change. The guide keeps the storage warning and online pairing step. [Rendered Sloplint](sloplint.txt) passed on both pages with no failures, reflex findings or warnings.
+- Local Wrangler passed [pairing checks](../scripts/check-pair.mjs) with fixed vectors, including expiry, races and rate limits. Both browsers filled the [eight boxes](pair-390.png). The [verified-code reference](pair-verified-390.png) is from the original pairing review. No real credential was used.
+- Lab log tests, the social image check and `make check` on the isolated release tag passed. No physical phone, USB hardware, live provider or printer was tested.
 
 ## Contrast
 
