@@ -1,22 +1,20 @@
-IBM Carbon icons
-Copyright 2015 IBM Corp.
-Apache License, Version 2.0. See LICENSE in this directory.
+Compact desktop screenshots, 28 December 2026
 
-The SVGs under 16/ and 32/ are unmodified files from packages/icons/src/svg/
-at Carbon v11.122.1 (@carbon/icons 11.93.0).
-https://github.com/carbon-design-system/carbon/tree/a2cee90e7ac2c531ba390be017ba1dcbb110ae21/packages/icons/src/svg
+These five 1280 × 720 PNGs are direct QEMU framebuffer captures of a local
+x86-64 development build. They show changes made after the v0.4.0 release.
+See CLAIMS.md for the ISO digest, screen contents and capture procedure.
 
-kui modifications
-The Compact masks in kernel/src/gfx/icons/carbon.rs and userspace/files-icons.h
-are one-bit adaptations.
-The ICONS table in scripts/build-carbon.py maps each symbol to its source.
-fitted.txt supplies pixel-grid drawings at the indicated row count, including
-the small terminal prompt, folder divider, app tiles and restart in a window.
-Chevrons mirror each other. Error adds a second diagonal and Console adds a
-cursor. The 32 px screen extends two rows upward to align the desktop icons.
-KuiLogo is drawn separately from assets/logo.svg under the repository
-license. It is not a Carbon icon.
+kui and its original artwork are copyright 2026 zeyadhost, MIT (kui-LICENSE).
+Compact uses unmodified SE98 pixel icons from Win98SE, revision
+a837b57a47242d6eefe63cadc9e6906a5be7e7a6, under GPL-2.0 (LICENSE).
+https://github.com/nestoris/Win98SE/tree/a837b57a47242d6eefe63cadc9e6906a5be7e7a6/SE98
+The upstream credits mention Chicago95 and Faenza. Individual artist credits
+are not available for every icon. origins.tsv records the source paths and
+digests for the original PNGs. The separate kui icons, including the stack
+and the OpenUI 3D cube, use the project's MIT licence.
 
-Run python3 scripts/build-carbon.py to regenerate offline, or pass --check
-to verify. The reviewed tables used rsvg-convert 2.63.4 with Cairo 1.18.6
-and ImageMagick 7.1.2-36. A normal build uses the checked-in masks.
+The window text uses Adobe Helvetica bitmap glyphs (Helvetica-COPYING).
+The terminal uses Terminus 4.49 (Terminus-OFL.txt).
+
+The launch film depicts the earlier release desktop. Its IBM Carbon and
+other notices are in media/notices. The film credits are in media/film.txt.
