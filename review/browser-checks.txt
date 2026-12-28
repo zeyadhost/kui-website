@@ -1,86 +1,170 @@
-20 December 2026 · v0.4.0 · local Wrangler
-HeadlessChrome/159.0.8154.112
-320px labels, targets, commands, images and overflow OK. Terminal to expand gap 20px.
-360px labels, targets, commands, images and overflow OK. Terminal to expand gap 20px.
-375px labels, targets, commands, images and overflow OK. Terminal to expand gap 20px.
-390px labels, targets, commands, images and overflow OK. Terminal to expand gap 20px.
-Focus order Skip to content > Dark mode > GitHub > Download ISO > pair your key by phone > Desktop > Open the desktop capture at full size > Open the OpenUI example at full size > Read the OpenUI source for this heap monitor > SHA256SUMS > Copy link to SHA256SUMS > Copy checksum command > Copy QEMU command > Copy Terminal command > Source code > Release notes > Buildathon entry > Licences
-dark axe-core 4.14.1 41 passes. Violations: [] Incomplete: []
-light axe-core 4.14.1 41 passes. Violations: [] Incomplete: []
-Manifest and three copy values plus all denied clipboard fallbacks OK.
-no-preference tab keys, common image box 20 506.953125 350 196.875 and four viewers, focus, scroll lock, X/scrim/Escape OK
-reduce tab keys, common image box 20 506.953125 350 196.875 and four viewers, focus, scroll lock, X/scrim/Escape OK
-Deep links and no-script image links OK
-414px labels, targets, commands, images and overflow OK. Terminal to expand gap 20px.
-428px labels, targets, commands, images and overflow OK. Terminal to expand gap 20px.
-540px labels, targets, commands, images and overflow OK. Terminal to expand gap 20px.
-576px labels, targets, commands, images and overflow OK. Terminal to expand gap 20px.
-600px labels, targets, commands, images and overflow OK. Terminal to expand gap 193px.
-768px labels, targets, commands, images and overflow OK. Terminal to expand gap 344px.
-820px labels, targets, commands, images and overflow OK. Terminal to expand gap 393px.
-1024px labels, targets, commands, images and overflow OK. Terminal to expand gap 421px.
-1280px labels, targets, commands, images and overflow OK. Terminal to expand gap 421px.
-1440px labels, targets, commands, images and overflow OK. Terminal to expand gap 421px.
-Focus order Skip to content > Dark mode > GitHub > Download ISO > pair your key by phone > Desktop > Open the desktop capture at full size > Open the OpenUI example at full size > Read the OpenUI source for this heap monitor > SHA256SUMS > Copy link to SHA256SUMS > Copy checksum command > Copy QEMU command > Copy Terminal command > Source code > Release notes > Buildathon entry > Licences
-dark axe-core 4.14.1 41 passes. Violations: [] Incomplete: []
-light axe-core 4.14.1 41 passes. Violations: [] Incomplete: []
-Manifest and three copy values plus all denied clipboard fallbacks OK.
-no-preference tab keys, common image box 336 442.921875 768 432 and four viewers, focus, scroll lock, X/scrim/Escape OK
-reduce tab keys, common image box 336 442.921875 768 432 and four viewers, focus, scroll lock, X/scrim/Escape OK
-Deep links and no-script image links OK
-1920px labels, targets, commands, images and overflow OK. Terminal to expand gap 421px.
+28 December 2026 · local Wrangler and automatic branch preview at 42967ba
+Layout rows: viewport, scroll width, video width and height, media networkState, horizontal gap to expand (separate row at 320), tab height, command overflow, PNG count, MP4 requests before playback.
+Axe rows: dark mode, check count, violations, incomplete checks.
 
-Firefox · width, scroll width, page height, theme and release strip
-firefox/161.0.1
-390 390 3077 dark v0.4.0 50.5 MB x86-64
-Start, ArrowRight, Terminal, dialog, Escape and focus return passed
-1440 1440 3300 dark v0.4.0 50.5 MB x86-64
-Start, ArrowRight, Terminal, dialog, Escape and focus return passed
-firefox/161.0.1
-390 390 3077 light v0.4.0 50.5 MB x86-64
-1440 1440 3300 light v0.4.0 50.5 MB x86-64
+Chrome/158.0.8127.108 http://127.0.0.1:8788/
+390 390 350 196.875 1 20 48 0 5 mp4 before play 0
+axe true [ 42, [], [] ]
+axe false [ 42, [], [] ]
+All five viewers, return focus and same gallery dimensions OK [ 20, 927, 350, 196.875 ]
+Release targets and four copy values OK
+Video, width, duration, start ms [
+  'http://127.0.0.1:8788/media/kui-v0.4.0-720p.mp4',
+  1280,
+  46,
+  111,
+  null,
+  null
+]
+Seek to 31.8s, captions, fullscreen in/out OK
+Pair code OK
+1440 1440 768 432 1 400 48 0 5 mp4 before play 0
+axe true [ 42, [], [] ]
+axe false [ 42, [], [] ]
+All five viewers, return focus and same gallery dimensions OK [ 336, 1196, 768, 432 ]
+Release targets and four copy values OK
+Video, width, duration, start ms [
+  'http://127.0.0.1:8788/media/kui-v0.4.0-1080p.mp4',
+  1920,
+  46,
+  170,
+  null,
+  null
+]
+Seek to 31.8s, captions, fullscreen in/out OK
+Pair code OK
+320 320 280 157.5 1 -44 48 0 5 mp4 before play 0
+360 360 320 180 1 20 48 0 5 mp4 before play 0
+375 375 335 188.4375 1 20 48 0 5 mp4 before play 0
+414 414 372.59375 209.578125 1 20 48 0 5 mp4 before play 0
+540 540 486 273.375 1 20 48 0 5 mp4 before play 0
+576 576 518.390625 291.59375 1 20 48 0 5 mp4 before play 0
+600 600 540 303.75 1 172 48 0 5 mp4 before play 0
+768 768 691.1875 388.78125 1 323 48 0 5 mp4 before play 0
+820 820 740 416.25 1 372 48 0 5 mp4 before play 0
+1024 1024 768 432 1 400 48 0 5 mp4 before play 0
+1280 1280 768 432 1 400 48 0 5 mp4 before play 0
+1920 1920 768 432 1 400 48 0 5 mp4 before play 0
+firefox/161.0.1 http://127.0.0.1:8788/
+390 390 350 196.88333129882812 1 20 48 0 5 mp4 before play 0
+All five viewers, return focus and same gallery dimensions OK [ 20, 927, 350, 196.88333129882812 ]
+Release targets and four copy values OK
+Video, width, duration, start ms [
+  'http://127.0.0.1:8788/media/kui-v0.4.0-720p.mp4',
+  1280,
+  46,
+  99,
+  undefined,
+  undefined
+]
+Seek to 31.8s, captions, fullscreen in/out OK
+Pair code OK
+1440 1440 768 432 1 400 48 0 5 mp4 before play 0
+All five viewers, return focus and same gallery dimensions OK [ 336, 1196, 768, 432 ]
+Release targets and four copy values OK
+Video, width, duration, start ms [
+  'http://127.0.0.1:8788/media/kui-v0.4.0-1080p.mp4',
+  1920,
+  46,
+  301,
+  undefined,
+  undefined
+]
+Seek to 31.8s, captions, fullscreen in/out OK
+Pair code OK
+320 320 280 157.5 1 -44 48 0 5 mp4 before play 0
+360 360 320 180 1 20 48 0 5 mp4 before play 0
+375 375 335 188.43333435058594 1 20 48 0 5 mp4 before play 0
+414 414 372.6000061035156 209.5833282470703 1 20 48 0 5 mp4 before play 0
+540 540 486 273.3833312988281 1 20 48 0 5 mp4 before play 0
+576 576 518.4000244140625 291.5999755859375 1 20 48 0 5 mp4 before play 0
+600 600 540 303.75 1 172 48 0 5 mp4 before play 0
+768 768 691.2000122070312 388.79998779296875 1 323 48 0 5 mp4 before play 0
+820 820 740 416.25 1 372 48 0 5 mp4 before play 0
+1024 1024 768 432 1 400 48 0 5 mp4 before play 0
+1280 1280 768 432 1 400 48 0 5 mp4 before play 0
+1920 1920 768 432 1 400 48 0 5 mp4 before play 0
+PASS 320 no-preference Files deep link, tab keys, expand target, scroll lock, scrim, focus
+PASS 320 reduce Files deep link, tab keys, expand target, scroll lock, scrim, focus
+PASS 390 no-preference Files deep link, tab keys, expand target, scroll lock, scrim, focus
+PASS 390 reduce Files deep link, tab keys, expand target, scroll lock, scrim, focus
+PASS 1440 no-preference Files deep link, tab keys, expand target, scroll lock, scrim, focus
+PASS 1440 reduce Files deep link, tab keys, expand target, scroll lock, scrim, focus
+PASS Denied clipboard feedback, five visible no-script links
 
-Rendered command spacing
-firefox/161.0.1 15 widths, 61 same-line argument boundaries, minimum gap 9.00 px, no overflow
-HeadlessChrome/159.0.8154.112 15 widths, 61 same-line argument boundaries, minimum gap 9.00 px, no overflow
+Pages preview
+Chrome/158.0.8127.108 https://site-launch-film-compact.kernelui.pages.dev/
+390 390 350 196.875 1 20 48 0 5 mp4 before play 0
+axe true [ 42, [], [] ]
+axe false [ 42, [], [] ]
+All five viewers, return focus and same gallery dimensions OK [ 20, 927, 350, 196.875 ]
+Release targets and four copy values OK
+Video, width, duration, start ms [
+  'https://site-launch-film-compact.kernelui.pages.dev/media/kui-v0.4.0-720p.mp4',
+  1280,
+  46,
+  773,
+  null,
+  null
+]
+Seek to 31.8s, captions, fullscreen in/out OK
+Pair code OK
+1440 1440 768 432 1 400 48 0 5 mp4 before play 0
+axe true [ 42, [], [] ]
+axe false [ 42, [], [] ]
+All five viewers, return focus and same gallery dimensions OK [ 336, 1196, 768, 432 ]
+Release targets and four copy values OK
+Video, width, duration, start ms [
+  'https://site-launch-film-compact.kernelui.pages.dev/media/kui-v0.4.0-1080p.mp4',
+  1920,
+  46,
+  1192,
+  null,
+  null
+]
+Seek to 31.8s, captions, fullscreen in/out OK
+Pair code OK
+firefox/161.0.1 https://site-launch-film-compact.kernelui.pages.dev/
+390 390 350 196.88333129882812 1 20 48 0 5 mp4 before play 0
+All five viewers, return focus and same gallery dimensions OK [ 20, 927, 350, 196.88333129882812 ]
+Release targets and four copy values OK
+Video, width, duration, start ms [
+  'https://site-launch-film-compact.kernelui.pages.dev/media/kui-v0.4.0-720p.mp4',
+  1280,
+  46,
+  948,
+  undefined,
+  undefined
+]
+Seek to 31.8s, captions, fullscreen in/out OK
+Pair code OK
+1440 1440 768 432 1 400 48 0 5 mp4 before play 0
+All five viewers, return focus and same gallery dimensions OK [ 336, 1196, 768, 432 ]
+Release targets and four copy values OK
+Video, width, duration, start ms [
+  'https://site-launch-film-compact.kernelui.pages.dev/media/kui-v0.4.0-1080p.mp4',
+  1920,
+  46,
+  947,
+  undefined,
+  undefined
+]
+Seek to 31.8s, captions, fullscreen in/out OK
+Pair code OK
+PASS kui-v0.4.0-720p.mp4 9768732 bytes, fast start, HEAD, five byte ranges, 416 and full download
+PASS kui-v0.4.0-1080p.mp4 25279993 bytes, fast start, HEAD, five byte ranges, 416 and full download
 
-Copied checksum command · asset masks 1=ISO, 2=desktop PNG, 4=captures ZIP
-LC_ALL=C sha256sum -c --ignore-missing SHA256SUMS | grep -Fx 'kui-v0.4.0-x86_64.iso: OK'
-PASS 0 rejected
-PASS 1 kui-v0.4.0-x86_64.iso: OK
-PASS 2 rejected
-PASS 3 kui-v0.4.0-x86_64.iso: OK
-PASS 4 rejected
-PASS 5 kui-v0.4.0-x86_64.iso: OK
-PASS 6 rejected
-PASS 7 kui-v0.4.0-x86_64.iso: OK
-PASS renamed rejected
-PASS corrupt rejected
-PASS removed ISO entry rejected
-PASS absent manifest rejected
-
-node scripts/check-pair.mjs
+Local checks
+PASS kui-v0.4.0-720p.mp4 9768732 bytes, fast start, HEAD, five byte ranges, 416 and full download
+PASS kui-v0.4.0-1080p.mp4 25279993 bytes, fast start, HEAD, five byte ranges, 416 and full download
 PASS  CSP, no-store, mismatch on both sides, input bounds, origin and expiry checks
 PASS  publish, lookup, fixed X25519/HKDF/AES-GCM vector, single delivery, wrong token and tamper rejection
 PASS  five-way publish, seal and fetch races, stale token, concurrent cancellation
 PASS  live expiry before the minimum physical KV TTL
 PASS  separate per-code and per-IP lookup limits
-
-node --experimental-default-type=module scripts/check-lab-logs.mjs
 Lab log authorization, size, privacy, ordering, expiry and storage errors passed
-
-python3 scripts/check-social-preview.py
-Discord component embed  926 bytes
+Discord component embed  921 bytes
 social-preview.png  1280x640 RGB sRGB  11,355 B  bounds (320, 191, 960, 448)  margins (320, 191, 320, 192)  contrast 6.34:1
-
-kui 70b47c0 · make check (summary)
-Rust 333 passed, 0 failed
-Ran 6 tests in 0.016s
-OK
-Ran 5 tests in 0.002s
-OK
-Ran 11 tests in 0.063s
-OK
-Ran 4 tests in 0.002s
-OK
-python3 scripts/check-repo.py
+kui-v0.4.0-x86_64.iso: OK
+Native playback Chromium true
+Native playback Firefox true
